@@ -61,8 +61,10 @@ imageViewer.addEventListener('close',()=>{document.body.classList.remove('viewer
 function renderProjects() {
   const query = search.value.trim().toLocaleLowerCase();
   let visible = projects.filter(project => {
-    const haystack = [project.title,project.label,categories[project.category],project.summary,project.course,project.term,...project.tags].join(' ').toLocaleLowerCase();
-    return (activeFilter === 'all' || project.category === activeFilter) && (!query || haystack.includes(query));
+    const focus = project.category === 'analog' ? 'AMS analog mixed-signal mixed signal' : '';
+    const haystack = [project.title,project.label,categories[project.category],focus,project.summary,project.course,project.term,...project.tags].join(' ').toLocaleLowerCase();
+    const matches = query === 'ams' ? /\bams\b/.test(haystack) : haystack.includes(query);
+    return (activeFilter === 'all' || project.category === activeFilter) && matches;
   });
   if (sort.value === 'az') visible.sort((a,b) => a.title.localeCompare(b.title));
   if (sort.value === 'semester3') visible.sort((a,b) => Number(b.term === 'Fall 2026') - Number(a.term === 'Fall 2026'));

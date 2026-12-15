@@ -1,76 +1,6 @@
 // Verified project content; paths are relative to index.html.
 const projects = [
   {
-    "title": "Folded-cascode amplifier",
-    "category": "analog",
-    "label": "Analog IC design",
-    "summary": "A CMOS folded-cascode amplifier with a Class-AB output buffer, evaluated for gain, stability, and bandwidth.",
-    "tags": [
-      "Analog IC design",
-      "CMOS",
-      "Cadence Virtuoso",
-      "Biasing",
-      "Stability analysis"
-    ],
-    "file": "downloads/briefs/02-Amplifier",
-    "course": "EEE 523 · Advanced Analog IC Design",
-    "term": "Spring 2026",
-    "results": [
-      [
-        "Open-loop gain",
-        "≈70 dB"
-      ],
-      [
-        "Phase margin target",
-        "60°"
-      ],
-      [
-        "Unity-gain frequency",
-        "169 MHz"
-      ]
-    ],
-    "id": "folded-cascode",
-    "kind": "Individual design",
-    "role": "Transistor sizing, biasing, and simulation in the EEE 523 project report.",
-    "flow": [
-      "Bias network",
-      "Folded cascode",
-      "Class-AB buffer",
-      "Load response"
-    ],
-    "question": "How can a folded-cascode gain stage drive a load through a Class-AB output buffer while preserving gain and stability?",
-    "approach": [
-      "Combined a folded-cascode amplifier with a Class-AB output stage and sized the transistors around their bias conditions.",
-      "Used operating-point and AC simulations to examine gain, phase margin, and unity-gain frequency. The study treats the load condition as part of each result rather than reporting a single unconditional bandwidth."
-    ],
-    "validation": "The amplifier achieved approximately 70 dB open-loop gain in simulation. A separate 1 pF load simulation gives 169 MHz unity-gain frequency.",
-    "tradeoff": "The report lists 57.5° phase margin. The plotted phase at the 137.1 MHz crossover implies about 43.3° under the usual negative-feedback convention. Both fall below the 60° target. The discrepancy needs a repeat loop-gain measurement.",
-    "source": "EEE 523 Project 3 report, pp. 4, 9, 15, 21–22; approved amplifier brief.",
-    "images": [
-      {
-        "src": "assets/images/img-amp-p9-0.webp",
-        "title": "Folded-cascode stage and Class-AB buffer",
-        "alt": "Folded-cascode stage and Class-AB buffer — Transistor-level schematic from the amplifier report.",
-        "caption": "Transistor-level schematic from the amplifier report.",
-        "width": 1440,
-        "height": 778
-      },
-      {
-        "src": "assets/images/img-amp-p15-0.webp",
-        "title": "Gain and phase response",
-        "alt": "Gain and phase response — Reported stability simulation; see the evaluation for load conditions and target comparison.",
-        "caption": "Reported stability simulation; see the evaluation for load conditions and target comparison.",
-        "width": 1358,
-        "height": 656
-      }
-    ],
-    "situation": "A high-gain CMOS amplifier must also bias correctly and remain stable when its output stage drives a load. This project combines a folded-cascode gain stage with a Class-AB buffer.",
-    "task": "Size and bias the transistor-level design, then evaluate gain, stability, and load-dependent bandwidth.",
-    "outcome": "Designed and simulated a folded-cascode/Class-AB amplifier with approximately 70 dB gain. A separate 1 pF simulation reached 169 MHz unity-gain frequency.",
-    "pdfPages": 5,
-    "detailedPdf": "downloads/projects/analog/Project-01-folded-cascode.pdf"
-  },
-  {
     "title": "2.3 V LDO regulator",
     "category": "analog",
     "label": "Analog IC design",
@@ -87,16 +17,16 @@ const projects = [
     "term": "Fall 2025",
     "results": [
       [
-        "Supply voltage",
-        "2.5 V"
-      ],
-      [
         "DC load range",
         "0.1–50 mA"
       ],
       [
         "DC output span",
         "8 mV"
+      ],
+      [
+        "Supply voltage",
+        "2.5 V"
       ]
     ],
     "id": "ldo-regulator",
@@ -142,6 +72,149 @@ const projects = [
     "detailedPdf": "downloads/projects/analog/Project-02-ldo-regulator.pdf"
   },
   {
+    "title": "Folded-cascode amplifier",
+    "category": "analog",
+    "label": "Analog IC design",
+    "summary": "A CMOS folded-cascode amplifier with a Class-AB output buffer, evaluated for gain, stability, and bandwidth.",
+    "tags": [
+      "Analog IC design",
+      "CMOS",
+      "Cadence Virtuoso",
+      "Biasing",
+      "Stability analysis"
+    ],
+    "file": "downloads/briefs/02-Amplifier",
+    "course": "EEE 523 · Advanced Analog IC Design",
+    "term": "Spring 2026",
+    "results": [
+      [
+        "Open-loop gain",
+        "≈70 dB"
+      ],
+      [
+        "Unity gain at 1 pF",
+        "169 MHz"
+      ],
+      [
+        "Phase margin target",
+        "60°"
+      ]
+    ],
+    "id": "folded-cascode",
+    "kind": "Individual design",
+    "role": "Transistor sizing, biasing, and simulation in the EEE 523 project report.",
+    "flow": [
+      "Bias network",
+      "Folded cascode",
+      "Class-AB buffer",
+      "Load response"
+    ],
+    "question": "How can a folded-cascode gain stage drive a load through a Class-AB output buffer while preserving gain and stability?",
+    "approach": [
+      "Combined a folded-cascode amplifier with a Class-AB output stage and sized the transistors around their bias conditions.",
+      "Used operating-point and AC simulations to examine gain, phase margin, and unity-gain frequency. The study treats the load condition as part of each result rather than reporting a single unconditional bandwidth."
+    ],
+    "validation": "The amplifier achieved approximately 70 dB open-loop gain in simulation. A separate 1 pF load simulation gives 169 MHz unity-gain frequency.",
+    "tradeoff": "The report lists 57.5° phase margin. The plotted phase at the 137.1 MHz crossover implies about 43.3° under the usual negative-feedback convention. Both fall below the 60° target. The discrepancy needs a repeat loop-gain measurement.",
+    "source": "EEE 523 Project 3 report, pp. 4, 9, 15, 21–22; approved amplifier brief.",
+    "images": [
+      {
+        "src": "assets/images/img-amp-p9-0.webp",
+        "title": "Folded-cascode stage and Class-AB buffer",
+        "alt": "Folded-cascode stage and Class-AB buffer — Transistor-level schematic from the amplifier report.",
+        "caption": "Transistor-level schematic from the amplifier report.",
+        "width": 1440,
+        "height": 778
+      },
+      {
+        "src": "assets/images/img-amp-p15-0.webp",
+        "title": "Gain and phase response",
+        "alt": "Gain and phase response — Reported stability simulation; see the evaluation for load conditions and target comparison.",
+        "caption": "Reported stability simulation; see the evaluation for load conditions and target comparison.",
+        "width": 1358,
+        "height": 656
+      }
+    ],
+    "situation": "A high-gain CMOS amplifier must also bias correctly and remain stable when its output stage drives a load. This project combines a folded-cascode gain stage with a Class-AB buffer.",
+    "task": "Size and bias the transistor-level design, then evaluate gain, stability, and load-dependent bandwidth.",
+    "outcome": "Designed and simulated a folded-cascode/Class-AB amplifier with approximately 70 dB gain. A separate 1 pF simulation reached 169 MHz unity-gain frequency.",
+    "pdfPages": 5,
+    "detailedPdf": "downloads/projects/analog/Project-01-folded-cascode.pdf"
+  },
+  {
+    "id": "constant-gm",
+    "title": "CMOS constant-gm current references",
+    "category": "analog",
+    "label": "Analog bias circuits",
+    "summary": "Three beta-multiplier reference topologies, compared through supply and temperature sweeps.",
+    "tags": [
+      "CMOS",
+      "Current mirrors",
+      "Beta multiplier",
+      "Cadence Virtuoso",
+      "Temperature analysis"
+    ],
+    "course": "EEE 523 · Advanced Analog IC Design",
+    "term": "Spring 2026",
+    "kind": "Individual design",
+    "role": "Designed and characterized three CMOS reference circuits, including start-up devices.",
+    "flow": [
+      "Start-up circuit",
+      "Beta multiplier",
+      "Current mirror",
+      "Biased NMOS"
+    ],
+    "question": "How can a beta-multiplier reference provide useful bias current and relatively stable transconductance across temperature?",
+    "approach": [
+      "Compared three reference topologies in the TSMC 0.25 µm CMOS design library. Selected resistor values and device sizes and tabulated nominal operating points.",
+      "Swept the supply from 2 to 3 V to compare the two branch currents and their mismatch. Used a diode-connected NMOS load to study transconductance from −20 to 85 °C."
+    ],
+    "validation": "For Design 1, the nominal branch currents are approximately 10.116 and 10.115 µA at 2.5 V. The report calculates a 4.8% endpoint gm variation normalized to the 27 °C value.",
+    "tradeoff": "The 4.8% number belongs specifically to Design 1 and the stated temperature sweep. It is not a statistical matching or full PVT result.",
+    "source": "Project1_AAIC.pdf, pp. 3–8; subsequent sections compare Designs 2 and 3.",
+    "results": [
+      [
+        "Temperature sweep",
+        "−20 to 85 °C"
+      ],
+      [
+        "Design 1 gm variation",
+        "4.8%"
+      ],
+      [
+        "Nominal supply",
+        "2.5 V"
+      ],
+      [
+        "Design 1 current",
+        "≈10.1 µA"
+      ]
+    ],
+    "images": [
+      {
+        "src": "assets/images/img-bias-p7-0.webp",
+        "title": "Bias circuit schematic",
+        "alt": "Bias circuit schematic — One of the bias topologies evaluated in the constant-gm study.",
+        "caption": "One of the bias topologies evaluated in the constant-gm study.",
+        "width": 1148,
+        "height": 603
+      },
+      {
+        "src": "assets/images/img-bias-p6-0.webp",
+        "title": "Bias sweep results",
+        "alt": "Bias sweep results — Simulation plot reproduced from the bias-design report.",
+        "caption": "Simulation plot reproduced from the bias-design report.",
+        "width": 1024,
+        "height": 706
+      }
+    ],
+    "situation": "Analog stages need a usable bias reference as supply and temperature change. This study compares three CMOS reference circuits rather than relying only on a nominal bias point.",
+    "task": "Choose device sizing and resistors, include start-up circuitry, and compare branch currents and transconductance across the specified sweeps.",
+    "outcome": "Designed three reference topologies; Design 1 produced approximately 10.1 µA at 2.5 V and a reported 4.8% endpoint gm variation over −20 to 85 °C.",
+    "pdfPages": 5,
+    "detailedPdf": "downloads/projects/analog/Project-04-constant-gm.pdf"
+  },
+  {
     "title": "Telescopic-cascode amplifier",
     "category": "analog",
     "label": "Analog IC design",
@@ -157,16 +230,16 @@ const projects = [
     "term": "Spring 2026",
     "results": [
       [
-        "Supply voltage",
-        "3 V"
+        "Reported CMRR",
+        "90.21 dB"
       ],
       [
         "Nominal VCM",
         "1.5 V"
       ],
       [
-        "Reported CMRR",
-        "90.21 dB"
+        "Supply voltage",
+        "3 V"
       ]
     ],
     "id": "telescopic-cascode",
@@ -212,120 +285,47 @@ const projects = [
     "detailedPdf": "downloads/projects/analog/Project-03-telescopic-cascode.pdf"
   },
   {
-    "id": "constant-gm",
-    "title": "CMOS constant-gm current references",
-    "category": "analog",
-    "label": "Analog bias circuits",
-    "summary": "Three beta-multiplier reference topologies, compared through supply and temperature sweeps.",
-    "tags": [
-      "CMOS",
-      "Current mirrors",
-      "Beta multiplier",
-      "Cadence Virtuoso",
-      "Temperature analysis"
-    ],
-    "course": "EEE 523 · Advanced Analog IC Design",
-    "term": "Spring 2026",
-    "kind": "Individual design",
-    "role": "Designed and characterized three CMOS reference circuits, including start-up devices.",
-    "flow": [
-      "Start-up circuit",
-      "Beta multiplier",
-      "Current mirror",
-      "Biased NMOS"
-    ],
-    "question": "How can a beta-multiplier reference provide useful bias current and relatively stable transconductance across temperature?",
-    "approach": [
-      "Compared three reference topologies in the TSMC 0.25 µm CMOS design library. Selected resistor values and device sizes and tabulated nominal operating points.",
-      "Swept the supply from 2 to 3 V to compare the two branch currents and their mismatch. Used a diode-connected NMOS load to study transconductance from −20 to 85 °C."
-    ],
-    "validation": "For Design 1, the nominal branch currents are approximately 10.116 and 10.115 µA at 2.5 V. The report calculates a 4.8% endpoint gm variation normalized to the 27 °C value.",
-    "tradeoff": "The 4.8% number belongs specifically to Design 1 and the stated temperature sweep. It is not a statistical matching or full PVT result.",
-    "source": "Project1_AAIC.pdf, pp. 3–8; subsequent sections compare Designs 2 and 3.",
-    "results": [
-      [
-        "Nominal supply",
-        "2.5 V"
-      ],
-      [
-        "Design 1 current",
-        "≈10.1 µA"
-      ],
-      [
-        "Temperature sweep",
-        "−20 to 85 °C"
-      ],
-      [
-        "Design 1 gm variation",
-        "4.8%"
-      ]
-    ],
-    "images": [
-      {
-        "src": "assets/images/img-bias-p7-0.webp",
-        "title": "Bias circuit schematic",
-        "alt": "Bias circuit schematic — One of the bias topologies evaluated in the constant-gm study.",
-        "caption": "One of the bias topologies evaluated in the constant-gm study.",
-        "width": 1148,
-        "height": 603
-      },
-      {
-        "src": "assets/images/img-bias-p6-0.webp",
-        "title": "Bias sweep results",
-        "alt": "Bias sweep results — Simulation plot reproduced from the bias-design report.",
-        "caption": "Simulation plot reproduced from the bias-design report.",
-        "width": 1024,
-        "height": 706
-      }
-    ],
-    "situation": "Analog stages need a usable bias reference as supply and temperature change. This study compares three CMOS reference circuits rather than relying only on a nominal bias point.",
-    "task": "Choose device sizing and resistors, include start-up circuitry, and compare branch currents and transconductance across the specified sweeps.",
-    "outcome": "Designed three reference topologies; Design 1 produced approximately 10.1 µA at 2.5 V and a reported 4.8% endpoint gm variation over −20 to 85 °C.",
-    "pdfPages": 5,
-    "detailedPdf": "downloads/projects/analog/Project-04-constant-gm.pdf"
-  },
-  {
-    "id": "mos-common-source",
-    "title": "MOS characterization & resistive-load amplifier",
+    "id": "differential-ota",
+    "title": "Differential transconductance amplifier",
     "category": "analog",
     "label": "Analog IC design",
-    "course": "EEE 433/591 · Analog IC Design · Lab 1",
+    "course": "EEE 433/591 · Analog IC Design · Lab 4",
     "term": "Fall 2025",
-    "summary": "Connected transistor operating-point analysis to amplifier behavior, reporting 21.38 dB transient voltage gain for a 10 kHz small-signal test.",
-    "outcome": "Connected transistor operating-point analysis to amplifier behavior, reporting 21.38 dB transient voltage gain for a 10 kHz small-signal test.",
+    "summary": "Evaluated a differential-to-single-ended OTA with reported AC gain of 33.55 dB, 224.25 kHz bandwidth, and 10.69 MHz unity-gain frequency.",
+    "outcome": "Evaluated a differential-to-single-ended OTA with reported AC gain of 33.55 dB, 224.25 kHz bandwidth, and 10.69 MHz unity-gain frequency.",
     "results": [
       [
-        "Transient voltage gain",
-        "21.38 dB"
+        "AC gain",
+        "33.55 dB"
       ],
       [
-        "Input / output swing",
-        "20 / 234.5 mVpp"
+        "−3 dB bandwidth",
+        "224.25 kHz"
       ],
       [
-        "NMOS drain current",
-        "101.1 µA"
+        "Unity-gain frequency",
+        "10.69 MHz"
       ]
     ],
-    "question": "How do MOS operating conditions and load resistance shape a common-source amplifier?",
-    "situation": "A useful amplifier bias point must balance gain and output headroom. This lab starts with a transistor characterization and carries those observations into a resistive-load common-source stage.",
-    "task": "Characterize the NMOS, establish the amplifier bias, and compare DC, AC, transient, and load-sweep behavior.",
-    "role": "Prepared transistor and amplifier schematics, operating-point comparisons, transfer curves, and transient/AC plots in the submitted Cadence lab report.",
+    "question": "How can a transistor-biased differential pair provide gain while rejecting common-mode and supply disturbances?",
+    "situation": "A differential OTA must amplify the intended input difference while controlling its operating point and response to unwanted inputs. This lab examines a transistor tail source, active load, DC feedback, and separate AC/transient test configurations.",
+    "task": "Design and evaluate the differential-to-single-ended OTA, including differential gain, common-mode response, supply response, and a feedback step test.",
+    "role": "Documented device sizing and operating points, differential and common-mode simulations, supply-response plots, and unity-feedback transient behavior.",
     "approach": [
-      "Compared simulated NMOS operating-point quantities with hand analysis. The report lists 101.1 µA drain current, 507.07 µS transconductance, and 64.23 kΩ output resistance for the characterized device.",
-      "Evaluated the resistive-load stage with DC transfer curves and a 10 kHz sinusoidal input. Used the reported 20 mVpp input and 234.5 mVpp output to calculate a gain magnitude of 11.725 V/V, or 21.38 dB.",
-      "Examined input-amplitude and load-resistance sweeps to relate compression and clipping to bias and to describe the gain-versus-bandwidth tradeoff."
+      "Established transistor bias and the DC feedback testbench, and tabulated device sizes and branch currents in the report.",
+      "Measured the differential AC response. The report lists 33.551 dB low-frequency gain, 224.254 kHz bandwidth, and 10.6883 MHz unity-gain frequency.",
+      "Examined common-mode and supply-response plots separately from the differential test, then simulated a step with unity-gain feedback. Kept these test configurations distinct when interpreting the results."
     ],
-    "validation": "The report gives 21.38 dB transient gain for the stated small-signal test. The device comparison lists 101.1 µA simulated drain current against 100 µA in the hand calculation. These are separate device and amplifier observations.",
-    "tradeoff": "The gain is a transient amplitude-ratio result, not an independently verified AC bandwidth specification. The report contains inconsistent phase and signal-range wording, so no phase or maximum linear-swing claim is promoted.",
+    "validation": "The differential AC plot supports approximately 33.55 dB gain, 224.25 kHz bandwidth, and 10.69 MHz unity-gain frequency. Common-mode, supply-rejection, and step-response figures broaden the study beyond gain alone.",
+    "tradeoff": "Phase at unity gain is not sufficient by itself to establish loop phase margin. The report has inconsistent transient amplitude, CMRR arithmetic, and supply-noise wording; those quantities are not promoted as verified headline metrics. The copied F2021 template heading is not used as the project date.",
     "tags": [
+      "Operational transconductance amplifiers",
+      "Differential pairs",
       "Cadence Virtuoso",
-      "MOS characterization",
-      "Common-source amplifiers",
-      "DC operating-point analysis",
-      "Transient analysis"
+      "AC analysis",
+      "Common-mode analysis"
     ],
-    "source": "EEE 433/591 Lab 1 submitted report, physical PDF pp. 3–4, 6, 9–10, 13–14.",
+    "source": "EEE 433/591 Lab 4 submitted report, physical PDF pp. 5–7, 9–16; differential AC markers on p. 7. Semester follows the supplied Semester 1 course context.",
     "kind": "Individual lab study",
     "flow": [
       "Device sizing",
@@ -335,24 +335,24 @@ const projects = [
     ],
     "images": [
       {
-        "src": "assets/images/img-mos-cs-p6-1.webp",
-        "title": "Resistive-load common-source schematic",
-        "caption": "Source report p. 6: NMOS stage and load used in the circuit study.",
-        "alt": "Resistive-load common-source schematic — Source report p. 6: NMOS stage and load used in the circuit study.",
-        "width": 602,
-        "height": 684
+        "src": "assets/images/img-ota-p5-0.webp",
+        "title": "OTA transistor operating point",
+        "caption": "Source report p. 5: differential pair, active load, and transistor bias network.",
+        "alt": "OTA transistor operating point — Source report p. 5: differential pair, active load, and transistor bias network.",
+        "width": 624,
+        "height": 599
       },
       {
-        "src": "assets/images/img-mos-cs-p9-1.webp",
-        "title": "Output transient waveform",
-        "caption": "Source report p. 9: output waveform for the documented small-signal experiment.",
-        "alt": "Output transient waveform — Source report p. 9: output waveform for the documented small-signal experiment.",
-        "width": 1131,
-        "height": 595
+        "src": "assets/images/img-ota-p7-1.webp",
+        "title": "Differential AC response",
+        "caption": "Source report p. 7: low-frequency gain, bandwidth, and unity-gain markers.",
+        "alt": "Differential AC response — Source report p. 7: low-frequency gain, bandwidth, and unity-gain markers.",
+        "width": 1194,
+        "height": 593
       }
     ],
     "pdfPages": 5,
-    "detailedPdf": "downloads/projects/analog/Project-20-mos-common-source.pdf"
+    "detailedPdf": "downloads/projects/analog/Project-23-differential-ota.pdf"
   },
   {
     "id": "current-mirrors",
@@ -495,47 +495,47 @@ const projects = [
     "detailedPdf": "downloads/projects/analog/Project-22-active-load-amplifier.pdf"
   },
   {
-    "id": "differential-ota",
-    "title": "Differential transconductance amplifier",
+    "id": "mos-common-source",
+    "title": "MOS characterization & resistive-load amplifier",
     "category": "analog",
     "label": "Analog IC design",
-    "course": "EEE 433/591 · Analog IC Design · Lab 4",
+    "course": "EEE 433/591 · Analog IC Design · Lab 1",
     "term": "Fall 2025",
-    "summary": "Evaluated a differential-to-single-ended OTA with reported AC gain of 33.55 dB, 224.25 kHz bandwidth, and 10.69 MHz unity-gain frequency.",
-    "outcome": "Evaluated a differential-to-single-ended OTA with reported AC gain of 33.55 dB, 224.25 kHz bandwidth, and 10.69 MHz unity-gain frequency.",
+    "summary": "Connected transistor operating-point analysis to amplifier behavior, reporting 21.38 dB transient voltage gain for a 10 kHz small-signal test.",
+    "outcome": "Connected transistor operating-point analysis to amplifier behavior, reporting 21.38 dB transient voltage gain for a 10 kHz small-signal test.",
     "results": [
       [
-        "AC gain",
-        "33.55 dB"
+        "Transient voltage gain",
+        "21.38 dB"
       ],
       [
-        "−3 dB bandwidth",
-        "224.25 kHz"
+        "Input / output swing",
+        "20 / 234.5 mVpp"
       ],
       [
-        "Unity-gain frequency",
-        "10.69 MHz"
+        "NMOS drain current",
+        "101.1 µA"
       ]
     ],
-    "question": "How can a transistor-biased differential pair provide gain while rejecting common-mode and supply disturbances?",
-    "situation": "A differential OTA must amplify the intended input difference while controlling its operating point and response to unwanted inputs. This lab examines a transistor tail source, active load, DC feedback, and separate AC/transient test configurations.",
-    "task": "Design and evaluate the differential-to-single-ended OTA, including differential gain, common-mode response, supply response, and a feedback step test.",
-    "role": "Documented device sizing and operating points, differential and common-mode simulations, supply-response plots, and unity-feedback transient behavior.",
+    "question": "How do MOS operating conditions and load resistance shape a common-source amplifier?",
+    "situation": "A useful amplifier bias point must balance gain and output headroom. This lab starts with a transistor characterization and carries those observations into a resistive-load common-source stage.",
+    "task": "Characterize the NMOS, establish the amplifier bias, and compare DC, AC, transient, and load-sweep behavior.",
+    "role": "Prepared transistor and amplifier schematics, operating-point comparisons, transfer curves, and transient/AC plots in the submitted Cadence lab report.",
     "approach": [
-      "Established transistor bias and the DC feedback testbench, and tabulated device sizes and branch currents in the report.",
-      "Measured the differential AC response. The report lists 33.551 dB low-frequency gain, 224.254 kHz bandwidth, and 10.6883 MHz unity-gain frequency.",
-      "Examined common-mode and supply-response plots separately from the differential test, then simulated a step with unity-gain feedback. Kept these test configurations distinct when interpreting the results."
+      "Compared simulated NMOS operating-point quantities with hand analysis. The report lists 101.1 µA drain current, 507.07 µS transconductance, and 64.23 kΩ output resistance for the characterized device.",
+      "Evaluated the resistive-load stage with DC transfer curves and a 10 kHz sinusoidal input. Used the reported 20 mVpp input and 234.5 mVpp output to calculate a gain magnitude of 11.725 V/V, or 21.38 dB.",
+      "Examined input-amplitude and load-resistance sweeps to relate compression and clipping to bias and to describe the gain-versus-bandwidth tradeoff."
     ],
-    "validation": "The differential AC plot supports approximately 33.55 dB gain, 224.25 kHz bandwidth, and 10.69 MHz unity-gain frequency. Common-mode, supply-rejection, and step-response figures broaden the study beyond gain alone.",
-    "tradeoff": "Phase at unity gain is not sufficient by itself to establish loop phase margin. The report has inconsistent transient amplitude, CMRR arithmetic, and supply-noise wording; those quantities are not promoted as verified headline metrics. The copied F2021 template heading is not used as the project date.",
+    "validation": "The report gives 21.38 dB transient gain for the stated small-signal test. The device comparison lists 101.1 µA simulated drain current against 100 µA in the hand calculation. These are separate device and amplifier observations.",
+    "tradeoff": "The gain is a transient amplitude-ratio result, not an independently verified AC bandwidth specification. The report contains inconsistent phase and signal-range wording, so no phase or maximum linear-swing claim is promoted.",
     "tags": [
-      "Operational transconductance amplifiers",
-      "Differential pairs",
       "Cadence Virtuoso",
-      "AC analysis",
-      "Common-mode analysis"
+      "MOS characterization",
+      "Common-source amplifiers",
+      "DC operating-point analysis",
+      "Transient analysis"
     ],
-    "source": "EEE 433/591 Lab 4 submitted report, physical PDF pp. 5–7, 9–16; differential AC markers on p. 7. Semester follows the supplied Semester 1 course context.",
+    "source": "EEE 433/591 Lab 1 submitted report, physical PDF pp. 3–4, 6, 9–10, 13–14.",
     "kind": "Individual lab study",
     "flow": [
       "Device sizing",
@@ -545,93 +545,383 @@ const projects = [
     ],
     "images": [
       {
-        "src": "assets/images/img-ota-p5-0.webp",
-        "title": "OTA transistor operating point",
-        "caption": "Source report p. 5: differential pair, active load, and transistor bias network.",
-        "alt": "OTA transistor operating point — Source report p. 5: differential pair, active load, and transistor bias network.",
-        "width": 624,
-        "height": 599
+        "src": "assets/images/img-mos-cs-p6-1.webp",
+        "title": "Resistive-load common-source schematic",
+        "caption": "Source report p. 6: NMOS stage and load used in the circuit study.",
+        "alt": "Resistive-load common-source schematic — Source report p. 6: NMOS stage and load used in the circuit study.",
+        "width": 602,
+        "height": 684
       },
       {
-        "src": "assets/images/img-ota-p7-1.webp",
-        "title": "Differential AC response",
-        "caption": "Source report p. 7: low-frequency gain, bandwidth, and unity-gain markers.",
-        "alt": "Differential AC response — Source report p. 7: low-frequency gain, bandwidth, and unity-gain markers.",
-        "width": 1194,
-        "height": 593
+        "src": "assets/images/img-mos-cs-p9-1.webp",
+        "title": "Output transient waveform",
+        "caption": "Source report p. 9: output waveform for the documented small-signal experiment.",
+        "alt": "Output transient waveform — Source report p. 9: output waveform for the documented small-signal experiment.",
+        "width": 1131,
+        "height": 595
       }
     ],
     "pdfPages": 5,
-    "detailedPdf": "downloads/projects/analog/Project-23-differential-ota.pdf"
+    "detailedPdf": "downloads/projects/analog/Project-20-mos-common-source.pdf"
   },
   {
-    "id": "fp8-uvm",
-    "title": "UVM verification of an 8 × 8 FP8 accelerator",
-    "category": "verification",
-    "label": "Accelerator verification",
-    "summary": "Three memory agents supplied operands and captured results. A deliberately corrupted write address tested the checker itself.",
-    "tags": [
-      "UVM",
-      "SystemVerilog",
-      "AMBA APB",
-      "SystemVerilog Assertions",
-      "Functional verification"
-    ],
-    "course": "Advanced Digital Design & Verification (ADDV) · Lab 6",
-    "term": "Fall 2026",
-    "kind": "Two-person team",
-    "role": "I worked with my teammate on the APB and memory agents, validated the output matrix and reviewed clean and fault-injection runs in VCS and Verdi.",
-    "flow": [
-      "Launch",
-      "Model memory",
-      "Check the array"
-    ],
-    "question": "Would the checker catch a correct value written to the wrong address?",
-    "approach": [
-      "We programmed three base addresses and strides through an APB master, issued START and polled STATUS. In the recorded run, DONE appeared on poll 13.",
-      "Two read agents supplied A and B while a write agent captured C. Each handled two data lanes, including requests on consecutive clock edges.",
-      "We calculated C independently with an integer matrix product. We bound the same processing-element checker to all 64 elements and checked address order at the top level."
-    ],
-    "validation": "In the fault run, we forced the first C address to 1023 at 1060 ns. The address assertion fired at 1070 ns. The clean run matched 64 entries with zero UVM errors or fatals.",
-    "tradeoff": "The randomized operands were −1, 0 and +1. Their products and partial sums are exact in the tested FP8 format. Rounding and exceptional values require separate tests.",
-    "source": "ADDV Lab 6 team report, pp. 2–7 and 9. Simulation evidence from the VCS run.",
+    "id": "finfet-characterization",
+    "title": "ASAP7 FinFET characterization",
+    "category": "digital",
+    "label": "Device & custom digital design",
+    "course": "EEE 525 · VLSI Design · Lab 1",
+    "term": "Spring 2026",
+    "summary": "Compared four ASAP7 threshold-voltage device options across −40, 25, and 120 °C, documenting transfer curves, subthreshold swing, and threshold-voltage extraction.",
+    "outcome": "Compared four ASAP7 threshold-voltage device options across −40, 25, and 120 °C, documenting transfer curves, subthreshold swing, and threshold-voltage extraction.",
     "results": [
       [
-        "Outputs matched",
-        "64 / 64"
+        "Threshold-voltage options",
+        "SLVT · LVT · RVT · SRAM"
       ],
       [
-        "Column writes",
-        "8"
+        "Temperature points",
+        "−40 / 25 / 120 °C"
       ],
       [
-        "Assertion properties",
-        "8"
+        "NMOS LVT swing at 25 °C",
+        "64.435 mV/dec"
+      ]
+    ],
+    "question": "How do temperature and device threshold options affect FinFET transfer characteristics?",
+    "situation": "Selecting a transistor option requires understanding leakage, gate control, and drive behavior. The ASAP7 lab compares NMOS and PMOS devices across threshold options and temperature points.",
+    "task": "Run and interpret device-current sweeps, extract subthreshold swing and threshold voltage, and relate the reported curves to device-selection tradeoffs.",
+    "role": "Prepared the ASAP7 device characterization report with NMOS/PMOS curves, measurement-command screenshots, and temperature-dependent result tables.",
+    "approach": [
+      "Compared SLVT, LVT, RVT, and SRAM model options, including LVT transfer curves at −40, 25, and 120 °C and multi-option comparisons at 25 °C.",
+      "Tabulated subthreshold swing using the documented measurement expressions. NMOS LVT values are 49.166, 64.435, and 90.953 mV/dec at the three temperature points.",
+      "Documented threshold-voltage extraction and RVT output-current sweeps. Kept extraction results separate from a claim of measured cell speed or physical silicon behavior."
+    ],
+    "validation": "The NMOS LVT subthreshold-swing table reports an increase from 49.166 mV/dec at −40 °C to 90.953 mV/dec at 120 °C, with 64.435 mV/dec at 25 °C. The report covers both polarities and four device options.",
+    "tradeoff": "These are simulated device-model results. The report contains inconsistent fin arithmetic, PMOS ranking, and effective-current descriptions; those interpretations are excluded. PMOS signed slopes require a consistent magnitude convention before cross-polarity comparison.",
+    "tags": [
+      "FinFET characterization",
+      "ASAP7 PDK",
+      "SPICE simulation",
+      "Subthreshold swing",
+      "Temperature sweeps"
+    ],
+    "source": "EEE 525 VLSI Design Lab 1 submitted report, physical PDF pp. 1–9; subthreshold-swing results and measurement commands p. 5.",
+    "kind": "Individual lab study",
+    "flow": [
+      "Device sizing",
+      "Simulation",
+      "Result comparison",
+      "Engineering interpretation"
+    ],
+    "images": [
+      {
+        "src": "assets/images/img-finfet-p1-0.webp",
+        "title": "NMOS LVT temperature sweep",
+        "caption": "Source report p. 1: log current versus gate voltage at three temperatures.",
+        "alt": "NMOS LVT temperature sweep — Source report p. 1: log current versus gate voltage at three temperatures.",
+        "width": 1232,
+        "height": 926
+      },
+      {
+        "src": "assets/images/img-finfet-p2-1.webp",
+        "title": "NMOS threshold-option comparison",
+        "caption": "Source report p. 2: SLVT, LVT, RVT, and SRAM transfer curves at 25 °C.",
+        "alt": "NMOS threshold-option comparison — Source report p. 2: SLVT, LVT, RVT, and SRAM transfer curves at 25 °C.",
+        "width": 1347,
+        "height": 1003
+      }
+    ],
+    "pdfPages": 5,
+    "detailedPdf": "downloads/projects/digital/Project-25-finfet-characterization.pdf"
+  },
+  {
+    "title": "32 nm four-bit CMOS adder",
+    "category": "digital",
+    "label": "Custom digital design",
+    "summary": "Transistor sizing and layout of a four-bit adder, with DRC, LVS, and post-layout simulation.",
+    "tags": [
+      "CMOS",
+      "IC layout",
+      "DRC / LVS",
+      "Transistor sizing",
+      "Post-layout simulation"
+    ],
+    "file": "downloads/briefs/04-Four-Bit-Adder",
+    "course": "EEE 591 · Digital System Circuits",
+    "term": "Fall 2025",
+    "results": [
+      [
+        "Post-layout delay",
+        "277 ps"
+      ],
+      [
+        "Average power",
+        "47.3 µW"
+      ],
+      [
+        "Layout area",
+        "40.083 µm²"
+      ]
+    ],
+    "id": "cmos-adder",
+    "kind": "Individual design",
+    "role": "Transistor sizing, layout, physical verification, and extracted simulation.",
+    "flow": [
+      "CMOS full adder",
+      "Carry chain",
+      "DRC / LVS",
+      "Extracted timing"
+    ],
+    "question": "How does a four-bit CMOS adder’s timing change when layout parasitics are included?",
+    "approach": [
+      "Sized carry-path and output-stage transistors for drive strength while retaining minimum-size devices where the design allowed.",
+      "Implemented the four-bit layout, ran DRC and LVS, and compared schematic-level and extracted simulations."
+    ],
+    "validation": "The report records a worst-case delay of 152 ps before layout and 277 ps after extraction, with 47.3 µW average power and a layout area of 40.083 µm².",
+    "tradeoff": "The post-layout result is the relevant timing figure for this case study. The comparison makes the impact of physical implementation visible instead of presenting only the faster schematic simulation.",
+    "source": "EEE 591 Digital System Circuits Lab 4 report, pp. 1–4; approved adder brief.",
+    "images": [
+      {
+        "src": "assets/images/img-adder-p2-1.webp",
+        "title": "Four-bit adder layout",
+        "alt": "Four-bit adder layout — Custom layout from the 32 nm CMOS adder report.",
+        "caption": "Custom layout from the 32 nm CMOS adder report.",
+        "width": 1591,
+        "height": 127
+      },
+      {
+        "src": "assets/images/img-adder-p2-0.webp",
+        "title": "Four-bit adder schematic",
+        "alt": "Four-bit adder schematic — Schematic hierarchy used for the custom adder.",
+        "caption": "Schematic hierarchy used for the custom adder.",
+        "width": 1569,
+        "height": 376
+      },
+      {
+        "src": "assets/images/img-adder-p3-0.webp",
+        "title": "Extracted timing waveform",
+        "alt": "Extracted timing waveform — Post-layout timing simulation from the report.",
+        "caption": "Post-layout timing simulation from the report.",
+        "width": 1272,
+        "height": 462
+      }
+    ],
+    "situation": "A fast schematic is only part of a custom digital circuit: routing and device parasitics affect the extracted result. This project compares both views of a 32 nm, four-bit adder.",
+    "task": "Size the critical carry path, implement the layout, run DRC/LVS, and characterize delay and power after extraction.",
+    "outcome": "Implemented a four-bit adder occupying 40.083 µm², with 277 ps extracted worst-case delay and 47.3 µW average power; compared it with the 152 ps schematic result.",
+    "pdfPages": 5,
+    "detailedPdf": "downloads/projects/digital/Project-08-cmos-adder.pdf"
+  },
+  {
+    "title": "GCN accelerator",
+    "category": "digital",
+    "label": "RTL to physical design",
+    "summary": "A graph convolutional network datapath and controller, taken through synthesis, placement, routing, and verification.",
+    "tags": [
+      "Verilog / RTL",
+      "FSM design",
+      "Design Compiler",
+      "Cadence Innovus",
+      "Static timing analysis"
+    ],
+    "file": "downloads/briefs/03-Graph-Accelerator",
+    "course": "EEE 525 · VLSI Design",
+    "term": "Spring 2026",
+    "results": [
+      [
+        "Validation stages",
+        "3"
+      ],
+      [
+        "Class outputs",
+        "3"
+      ]
+    ],
+    "id": "gcn-accelerator",
+    "kind": "Academic design",
+    "role": "GCN datapath and controller design, simulation, synthesis, and physical implementation documented in the lab report.",
+    "flow": [
+      "Feature × weight",
+      "Sparse aggregation",
+      "Argmax",
+      "Classification"
+    ],
+    "question": "How can graph-node classification be mapped into a controlled RTL datapath and carried through an ASIC design flow?",
+    "approach": [
+      "Separated control and computation with a central FSM for feature loading, weight loading, transformation, aggregation, and classification.",
+      "Used local weight storage and intermediate matrix buffers. The transformation stage computes feature–weight dot products; the aggregation stage traverses COO-format graph edges.",
+      "Selected the largest of three output features for each node, then carried the RTL through Design Compiler synthesis and Innovus placement and routing."
+    ],
+    "validation": "The same testbench reproduced the reference classifications at RTL, post-synthesis, and post-route stages. Setup and hold timing were examined after routing.",
+    "tradeoff": "Matching the reference classifications across implementation stages is the main result. The design also illustrates the separation of dense feature transformation from sparse graph aggregation.",
+    "source": "EEE 525 Lab 4 milestone report, pp. 1–6, 8, 11–12; approved GCN brief.",
+    "images": [
+      {
+        "src": "assets/images/img-gcn-p8-0.webp",
+        "title": "Routed accelerator layout",
+        "alt": "Routed accelerator layout — Cadence Innovus implementation view from the GCN report.",
+        "caption": "Cadence Innovus implementation view from the GCN report.",
+        "width": 767,
+        "height": 741
+      },
+      {
+        "src": "assets/images/img-gcn-p1-0.webp",
+        "title": "Datapath and controller",
+        "alt": "Datapath and controller — Reported GCN accelerator architecture.",
+        "caption": "Reported GCN accelerator architecture.",
+        "width": 1600,
+        "height": 963
+      }
+    ],
+    "situation": "Graph-node classification combines dense feature transformation, sparse neighbor aggregation, and class selection. The project maps those phases into RTL and follows the design through physical implementation.",
+    "task": "Coordinate the datapath with an FSM, reproduce the reference classifications, and carry the design through synthesis and place-and-route.",
+    "outcome": "Reproduced reference classifications at three implementation stages—RTL, post-synthesis, and post-route—using the same testbench through the ASIC flow.",
+    "pdfPages": 4,
+    "detailedPdf": "downloads/projects/digital/Project-07-gcn-accelerator.pdf"
+  },
+  {
+    "id": "pipelined-mips",
+    "title": "Five-stage pipelined MIPS processor",
+    "category": "digital",
+    "label": "Processor design",
+    "summary": "Pipeline registers, forwarding, hazard handling, and instruction regression in a collaborative MIPS implementation.",
+    "tags": [
+      "SystemVerilog",
+      "Pipelining",
+      "Hazard detection",
+      "Design Compiler",
+      "VCS / Verdi"
+    ],
+    "course": "Advanced Digital Design & Verification · Lab 2",
+    "term": "Fall 2026",
+    "kind": "Two-person team",
+    "role": "Worked on the five-stage pipeline, forwarding, hazard detection, BEQ flushing, ADD/LW/BEQ tests, and synthesis/debug review with Akshith Alwala.",
+    "flow": [
+      "IF / ID",
+      "EX + forwarding",
+      "MEM",
+      "WB"
+    ],
+    "question": "How can a baseline processor be pipelined while preserving correct execution through data and branch hazards?",
+    "approach": [
+      "Partitioned the provided non-pipelined processor into IF, ID, EX, MEM, and WB, carrying control and operand data through four register boundaries.",
+      "Added operand forwarding, load-use stalls, and taken-BEQ flushing. Directed waveforms trace arithmetic dependencies, load writeback, and wrong-path invalidation.",
+      "The team extended the core with MULADD and PERFMON and reran the original instruction regression. A synthesis reset issue was resolved by handling flush separately from asynchronous reset."
+    ],
+    "validation": "In the six-instruction directed forwarding example, execution used 10 cycles with forwarding versus 16 without it. The original ADD, SUB, AND, OR, SLT, LW, SW, and BEQ regression passed after the extensions.",
+    "tradeoff": "The 10-versus-16 comparison is specific to that directed sequence. The report’s pipelined core had a longer synthesized critical path than its single-cycle comparison, so pipelining is not presented as a demonstrated clock-frequency gain.",
+    "source": "Team Lab 2 report, pp. 3–8, 14–16.",
+    "results": [
+      [
+        "Pipeline stages",
+        "5"
+      ],
+      [
+        "Directed sequence",
+        "10 vs 16 cycles"
+      ],
+      [
+        "Base instructions",
+        "8 checked"
+      ],
+      [
+        "Directed cycle reduction",
+        "37.5%"
       ]
     ],
     "images": [
       {
-        "src": "assets/images/fp8-uvm-1.webp",
-        "title": "APB control and memory traffic",
-        "alt": "APB commands drive the FP8 array. A and B feed the array, and C receives the results.",
-        "caption": "The control path launches one job. The memory agents respond as the array requests data.",
-        "width": 1500,
-        "height": 720
+        "src": "assets/images/img-mips-p5-0.webp",
+        "title": "Forwarding during an ADD dependency",
+        "alt": "Forwarding during an ADD dependency — Annotated simulation waveform showing the operand forwarding path.",
+        "caption": "Annotated simulation waveform showing the operand forwarding path.",
+        "width": 1800,
+        "height": 774
       },
       {
-        "src": "assets/images/fp8-uvm-2.webp",
-        "title": "Clean run and injected fault",
-        "alt": "VCS log showing all 64 entries matched, followed by the expected address assertion in a separate run.",
-        "caption": "The clean run passed. Forcing the address to 1023 triggered the expected assertion in the negative test.",
-        "width": 1500,
-        "height": 720
+        "src": "assets/images/img-mips-p6-0.webp",
+        "title": "Load-use hazard handling",
+        "alt": "Load-use hazard handling — Annotated waveform from the pipeline hazard tests.",
+        "caption": "Annotated waveform from the pipeline hazard tests.",
+        "width": 1800,
+        "height": 811
       }
     ],
-    "situation": "Our 8 × 8 matrix multiplier writes a column at a time. A final matrix comparison can reveal an error, but it cannot pinpoint the clock edge where the controller first chose a bad address.",
-    "task": "Check the APB control sequence, the matrix values and the timing of each write. Then deliberately break a transaction to test the assertions.",
-    "outcome": "Our UVM test matched all 64 FP8 outputs across eight column writes. A separate run caught an injected address error on the first affected write edge.",
+    "situation": "Overlapping instruction execution introduces dependencies and wrong-path instructions. The project extends a provided processor into a five-stage pipeline while retaining correct instruction behavior.",
+    "task": "Develop forwarding, load-use stalls, and BEQ flushing, and verify these mechanisms with directed tests and the base instruction regression.",
+    "outcome": "Reduced a six-instruction directed sequence from 16 to 10 cycles with forwarding—a 37.5% cycle-count reduction for that sequence—and retained the eight-instruction base regression.",
     "pdfPages": 5,
-    "detailedPdf": "downloads/projects/verification/Project-31-fp8-uvm.pdf"
+    "detailedPdf": "downloads/projects/digital/Project-06-pipelined-mips.pdf"
+  },
+  {
+    "id": "standard-cell-design",
+    "title": "Inverter & NAND standard-cell design",
+    "category": "digital",
+    "label": "Device & custom digital design",
+    "course": "EEE 425/591 · Digital System Circuits · Lab 2",
+    "term": "Fall 2025",
+    "summary": "Designed INVx03 and NAND2x04 cells, measured directional propagation delays, and documented clean DRC and passing LVS results for both layouts.",
+    "outcome": "Designed INVx03 and NAND2x04 cells, measured directional propagation delays, and documented clean DRC and passing LVS results for both layouts.",
+    "results": [
+      [
+        "INV high-to-low / low-to-high",
+        "11.9 / 14.1 ps"
+      ],
+      [
+        "NAND high-to-low / low-to-high",
+        "9.31 / 16.7 ps"
+      ],
+      [
+        "Layout checks",
+        "DRC clean · LVS pass"
+      ]
+    ],
+    "question": "How do transistor sizing and layout verification turn logic gates into checked custom cells?",
+    "situation": "A standard cell needs correct logic behavior, characterized transitions, and a layout that matches its schematic. This lab follows two gates through schematic testing and physical verification.",
+    "task": "Size and implement INVx03 and NAND2x04 cells, measure their 50% propagation delays, and check their layouts with DRC and LVS.",
+    "role": "Prepared cell sizing, schematics, symbols, timing plots, layouts, and physical-verification evidence in the submitted report.",
+    "approach": [
+      "Sized the INVx03 with 900 nm NMOS and 1370 nm PMOS widths, and the NAND2x04 with reported widths of 2863 nm and 2260 nm.",
+      "Measured high-to-low and low-to-high propagation delays separately. The inverter values are 11.9 ps and 14.1 ps; the NAND values are 9.31 ps and 16.7 ps.",
+      "Built both cell layouts and documented the DRC-clean and LVS-pass outputs alongside each implementation."
+    ],
+    "validation": "Both cell layouts have reported clean DRC and passing LVS results. The directional timing values show unequal rise/fall-path delays, especially for the NAND cell; the case study retains these differences.",
+    "tradeoff": "The listed delays come from the schematic-test section of the report and are not labelled post-layout timing. A complete library characterization across input slew, output load, and process corners is not demonstrated, and ±5% delay symmetry is not claimed.",
+    "tags": [
+      "CMOS standard cells",
+      "Transistor sizing",
+      "IC layout",
+      "DRC/LVS",
+      "Timing characterization"
+    ],
+    "source": "EEE 425/591 Digital System Circuits Lab 2 submitted report, physical PDF pp. 1–6; delay table p. 3 and verification evidence pp. 5–6.",
+    "kind": "Individual lab study",
+    "flow": [
+      "Device sizing",
+      "Simulation",
+      "Result comparison",
+      "Engineering interpretation"
+    ],
+    "images": [
+      {
+        "src": "assets/images/img-standard-cells-p4-0.webp",
+        "title": "INVx03 layout",
+        "caption": "Source report p. 4: inverter cell layout.",
+        "alt": "INVx03 layout — Source report p. 4: inverter cell layout.",
+        "width": 705,
+        "height": 776
+      },
+      {
+        "src": "assets/images/img-standard-cells-p4-1.webp",
+        "title": "NAND2x04 layout",
+        "caption": "Source report p. 4: two-input NAND cell layout.",
+        "alt": "NAND2x04 layout — Source report p. 4: two-input NAND cell layout.",
+        "width": 1487,
+        "height": 816
+      }
+    ],
+    "pdfPages": 5,
+    "detailedPdf": "downloads/projects/digital/Project-24-standard-cell-design.pdf"
   },
   {
     "id": "soc-pipeline",
@@ -701,75 +991,6 @@ const projects = [
     "outcome": "The five-stage CPU forwards operands to two different stages and redirects the program counter on a reserved instruction. Its ALU also supports bit reversal, rotation and byte swapping.",
     "pdfPages": 5,
     "detailedPdf": "downloads/projects/soc/Project-32-soc-pipeline.pdf"
-  },
-  {
-    "id": "mips-uvm",
-    "title": "Coverage-driven MIPS verification",
-    "category": "verification",
-    "label": "Processor verification",
-    "summary": "A UVM monitor tracked fetches, branches and dependencies. An independent instruction-set simulator checked architectural writes.",
-    "tags": [
-      "UVM",
-      "SystemVerilog",
-      "Functional coverage",
-      "Synopsys Verdi",
-      "Processor verification"
-    ],
-    "course": "Advanced Digital Design & Verification (ADDV) · Lab 5",
-    "term": "Fall 2026",
-    "kind": "Two-person team",
-    "role": "I developed the UVM monitor and functional coverage model. I also helped run simulations, inspect Verdi waveforms, merge the coverage databases and compare the RTL and ISS traces with my teammate.",
-    "flow": [
-      "Observe fetches",
-      "Close coverage",
-      "Compare effects"
-    ],
-    "question": "How can a test distinguish a fetched instruction from a committed result?",
-    "approach": [
-      "The monitor published valid fetches and resolved branch outcomes through a UVM analysis port. A subscriber sampled instruction fields, both branch outcomes and dependency distances.",
-      "We exercised ADD-to-AND register dependencies and store-to-load memory dependencies with one to four intervening instructions. The merged runs covered all 41 defined bins.",
-      "The RTL and an independent Python MIPS simulator ran the same three directed programs. We compared ordered register and memory writes, allowing the two models to advance at different rates."
-    ],
-    "validation": "Functional coverage rose from 37 of 41 bins in the initial run to 41 of 41 after merging random and directed tests. The final Verdi report shows 93.33% line coverage and 97.75% condition coverage.",
-    "tradeoff": "The instruction and dependency bins were sampled at fetch. A later pipeline flush can squash a fetched instruction. The final Verdi database reported no FSM coverage score.",
-    "source": "ADDV Lab 5 team report, pp. 4–10. Verdi functional coverage and ordered RTL/ISS traces.",
-    "results": [
-      [
-        "Functional bins",
-        "41 / 41"
-      ],
-      [
-        "Trace tests passed",
-        "3 / 3"
-      ],
-      [
-        "Write events matched",
-        "41"
-      ]
-    ],
-    "images": [
-      {
-        "src": "assets/images/mips-uvm-1.webp",
-        "title": "Functional coverage by run",
-        "alt": "Initial coverage of 37 out of 41 bins and merged coverage of 41 out of 41.",
-        "caption": "Each bar represents one functional bin. The final merge combined random seeds with directed stimulus.",
-        "width": 1500,
-        "height": 720
-      },
-      {
-        "src": "assets/images/mips-uvm-2.webp",
-        "title": "Merged Verdi coverage",
-        "alt": "Verdi reports 41 covered bins and zero uncovered bins across three groups.",
-        "caption": "Verdi groups the bins into branch outcomes, dependencies and instruction fields. The aggregate group score is 100%.",
-        "width": 1500,
-        "height": 720
-      }
-    ],
-    "situation": "The pipeline can fetch an instruction and later squash it. A coverage monitor can show which instructions reached fetch, while a separate check is needed to establish what changed in architectural state.",
-    "task": "Measure the stimulus that reached the processor and compare ordered register and memory writes against an instruction-set simulator (ISS).",
-    "outcome": "My UVM monitor tracked instruction and branch coverage. The merged tests reached 41 of 41 functional bins, and all three directed programs matched the reference simulator.",
-    "pdfPages": 5,
-    "detailedPdf": "downloads/projects/verification/Project-33-mips-uvm.pdf"
   },
   {
     "id": "soc-icache",
@@ -911,365 +1132,6 @@ const projects = [
     "detailedPdf": "downloads/projects/digital/Project-05-fp8-apb.pdf"
   },
   {
-    "id": "pipelined-mips",
-    "title": "Five-stage pipelined MIPS processor",
-    "category": "digital",
-    "label": "Processor design",
-    "summary": "Pipeline registers, forwarding, hazard handling, and instruction regression in a collaborative MIPS implementation.",
-    "tags": [
-      "SystemVerilog",
-      "Pipelining",
-      "Hazard detection",
-      "Design Compiler",
-      "VCS / Verdi"
-    ],
-    "course": "Advanced Digital Design & Verification · Lab 2",
-    "term": "Fall 2026",
-    "kind": "Two-person team",
-    "role": "Worked on the five-stage pipeline, forwarding, hazard detection, BEQ flushing, ADD/LW/BEQ tests, and synthesis/debug review with Akshith Alwala.",
-    "flow": [
-      "IF / ID",
-      "EX + forwarding",
-      "MEM",
-      "WB"
-    ],
-    "question": "How can a baseline processor be pipelined while preserving correct execution through data and branch hazards?",
-    "approach": [
-      "Partitioned the provided non-pipelined processor into IF, ID, EX, MEM, and WB, carrying control and operand data through four register boundaries.",
-      "Added operand forwarding, load-use stalls, and taken-BEQ flushing. Directed waveforms trace arithmetic dependencies, load writeback, and wrong-path invalidation.",
-      "The team extended the core with MULADD and PERFMON and reran the original instruction regression. A synthesis reset issue was resolved by handling flush separately from asynchronous reset."
-    ],
-    "validation": "In the six-instruction directed forwarding example, execution used 10 cycles with forwarding versus 16 without it. The original ADD, SUB, AND, OR, SLT, LW, SW, and BEQ regression passed after the extensions.",
-    "tradeoff": "The 10-versus-16 comparison is specific to that directed sequence. The report’s pipelined core had a longer synthesized critical path than its single-cycle comparison, so pipelining is not presented as a demonstrated clock-frequency gain.",
-    "source": "Team Lab 2 report, pp. 3–8, 14–16.",
-    "results": [
-      [
-        "Pipeline stages",
-        "5"
-      ],
-      [
-        "Directed sequence",
-        "10 vs 16 cycles"
-      ],
-      [
-        "Base instructions",
-        "8 checked"
-      ],
-      [
-        "Directed cycle reduction",
-        "37.5%"
-      ]
-    ],
-    "images": [
-      {
-        "src": "assets/images/img-mips-p5-0.webp",
-        "title": "Forwarding during an ADD dependency",
-        "alt": "Forwarding during an ADD dependency — Annotated simulation waveform showing the operand forwarding path.",
-        "caption": "Annotated simulation waveform showing the operand forwarding path.",
-        "width": 1800,
-        "height": 774
-      },
-      {
-        "src": "assets/images/img-mips-p6-0.webp",
-        "title": "Load-use hazard handling",
-        "alt": "Load-use hazard handling — Annotated waveform from the pipeline hazard tests.",
-        "caption": "Annotated waveform from the pipeline hazard tests.",
-        "width": 1800,
-        "height": 811
-      }
-    ],
-    "situation": "Overlapping instruction execution introduces dependencies and wrong-path instructions. The project extends a provided processor into a five-stage pipeline while retaining correct instruction behavior.",
-    "task": "Develop forwarding, load-use stalls, and BEQ flushing, and verify these mechanisms with directed tests and the base instruction regression.",
-    "outcome": "Reduced a six-instruction directed sequence from 16 to 10 cycles with forwarding—a 37.5% cycle-count reduction for that sequence—and retained the eight-instruction base regression.",
-    "pdfPages": 5,
-    "detailedPdf": "downloads/projects/digital/Project-06-pipelined-mips.pdf"
-  },
-  {
-    "title": "GCN accelerator",
-    "category": "digital",
-    "label": "RTL to physical design",
-    "summary": "A graph convolutional network datapath and controller, taken through synthesis, placement, routing, and verification.",
-    "tags": [
-      "Verilog / RTL",
-      "FSM design",
-      "Design Compiler",
-      "Cadence Innovus",
-      "Static timing analysis"
-    ],
-    "file": "downloads/briefs/03-Graph-Accelerator",
-    "course": "EEE 525 · VLSI Design",
-    "term": "Spring 2026",
-    "results": [
-      [
-        "Validation stages",
-        "3"
-      ],
-      [
-        "Class outputs",
-        "3"
-      ]
-    ],
-    "id": "gcn-accelerator",
-    "kind": "Academic design",
-    "role": "GCN datapath and controller design, simulation, synthesis, and physical implementation documented in the lab report.",
-    "flow": [
-      "Feature × weight",
-      "Sparse aggregation",
-      "Argmax",
-      "Classification"
-    ],
-    "question": "How can graph-node classification be mapped into a controlled RTL datapath and carried through an ASIC design flow?",
-    "approach": [
-      "Separated control and computation with a central FSM for feature loading, weight loading, transformation, aggregation, and classification.",
-      "Used local weight storage and intermediate matrix buffers. The transformation stage computes feature–weight dot products; the aggregation stage traverses COO-format graph edges.",
-      "Selected the largest of three output features for each node, then carried the RTL through Design Compiler synthesis and Innovus placement and routing."
-    ],
-    "validation": "The same testbench reproduced the reference classifications at RTL, post-synthesis, and post-route stages. Setup and hold timing were examined after routing.",
-    "tradeoff": "Matching the reference classifications across implementation stages is the main result. The design also illustrates the separation of dense feature transformation from sparse graph aggregation.",
-    "source": "EEE 525 Lab 4 milestone report, pp. 1–6, 8, 11–12; approved GCN brief.",
-    "images": [
-      {
-        "src": "assets/images/img-gcn-p8-0.webp",
-        "title": "Routed accelerator layout",
-        "alt": "Routed accelerator layout — Cadence Innovus implementation view from the GCN report.",
-        "caption": "Cadence Innovus implementation view from the GCN report.",
-        "width": 767,
-        "height": 741
-      },
-      {
-        "src": "assets/images/img-gcn-p1-0.webp",
-        "title": "Datapath and controller",
-        "alt": "Datapath and controller — Reported GCN accelerator architecture.",
-        "caption": "Reported GCN accelerator architecture.",
-        "width": 1600,
-        "height": 963
-      }
-    ],
-    "situation": "Graph-node classification combines dense feature transformation, sparse neighbor aggregation, and class selection. The project maps those phases into RTL and follows the design through physical implementation.",
-    "task": "Coordinate the datapath with an FSM, reproduce the reference classifications, and carry the design through synthesis and place-and-route.",
-    "outcome": "Reproduced reference classifications at three implementation stages—RTL, post-synthesis, and post-route—using the same testbench through the ASIC flow.",
-    "pdfPages": 4,
-    "detailedPdf": "downloads/projects/digital/Project-07-gcn-accelerator.pdf"
-  },
-  {
-    "title": "32 nm four-bit CMOS adder",
-    "category": "digital",
-    "label": "Custom digital design",
-    "summary": "Transistor sizing and layout of a four-bit adder, with DRC, LVS, and post-layout simulation.",
-    "tags": [
-      "CMOS",
-      "IC layout",
-      "DRC / LVS",
-      "Transistor sizing",
-      "Post-layout simulation"
-    ],
-    "file": "downloads/briefs/04-Four-Bit-Adder",
-    "course": "EEE 591 · Digital System Circuits",
-    "term": "Fall 2025",
-    "results": [
-      [
-        "Post-layout delay",
-        "277 ps"
-      ],
-      [
-        "Average power",
-        "47.3 µW"
-      ],
-      [
-        "Layout area",
-        "40.083 µm²"
-      ]
-    ],
-    "id": "cmos-adder",
-    "kind": "Individual design",
-    "role": "Transistor sizing, layout, physical verification, and extracted simulation.",
-    "flow": [
-      "CMOS full adder",
-      "Carry chain",
-      "DRC / LVS",
-      "Extracted timing"
-    ],
-    "question": "How does a four-bit CMOS adder’s timing change when layout parasitics are included?",
-    "approach": [
-      "Sized carry-path and output-stage transistors for drive strength while retaining minimum-size devices where the design allowed.",
-      "Implemented the four-bit layout, ran DRC and LVS, and compared schematic-level and extracted simulations."
-    ],
-    "validation": "The report records a worst-case delay of 152 ps before layout and 277 ps after extraction, with 47.3 µW average power and a layout area of 40.083 µm².",
-    "tradeoff": "The post-layout result is the relevant timing figure for this case study. The comparison makes the impact of physical implementation visible instead of presenting only the faster schematic simulation.",
-    "source": "EEE 591 Digital System Circuits Lab 4 report, pp. 1–4; approved adder brief.",
-    "images": [
-      {
-        "src": "assets/images/img-adder-p2-1.webp",
-        "title": "Four-bit adder layout",
-        "alt": "Four-bit adder layout — Custom layout from the 32 nm CMOS adder report.",
-        "caption": "Custom layout from the 32 nm CMOS adder report.",
-        "width": 1591,
-        "height": 127
-      },
-      {
-        "src": "assets/images/img-adder-p2-0.webp",
-        "title": "Four-bit adder schematic",
-        "alt": "Four-bit adder schematic — Schematic hierarchy used for the custom adder.",
-        "caption": "Schematic hierarchy used for the custom adder.",
-        "width": 1569,
-        "height": 376
-      },
-      {
-        "src": "assets/images/img-adder-p3-0.webp",
-        "title": "Extracted timing waveform",
-        "alt": "Extracted timing waveform — Post-layout timing simulation from the report.",
-        "caption": "Post-layout timing simulation from the report.",
-        "width": 1272,
-        "height": 462
-      }
-    ],
-    "situation": "A fast schematic is only part of a custom digital circuit: routing and device parasitics affect the extracted result. This project compares both views of a 32 nm, four-bit adder.",
-    "task": "Size the critical carry path, implement the layout, run DRC/LVS, and characterize delay and power after extraction.",
-    "outcome": "Implemented a four-bit adder occupying 40.083 µm², with 277 ps extracted worst-case delay and 47.3 µW average power; compared it with the 152 ps schematic result.",
-    "pdfPages": 5,
-    "detailedPdf": "downloads/projects/digital/Project-08-cmos-adder.pdf"
-  },
-  {
-    "id": "standard-cell-design",
-    "title": "Inverter & NAND standard-cell design",
-    "category": "digital",
-    "label": "Device & custom digital design",
-    "course": "EEE 425/591 · Digital System Circuits · Lab 2",
-    "term": "Fall 2025",
-    "summary": "Designed INVx03 and NAND2x04 cells, measured directional propagation delays, and documented clean DRC and passing LVS results for both layouts.",
-    "outcome": "Designed INVx03 and NAND2x04 cells, measured directional propagation delays, and documented clean DRC and passing LVS results for both layouts.",
-    "results": [
-      [
-        "INV high-to-low / low-to-high",
-        "11.9 / 14.1 ps"
-      ],
-      [
-        "NAND high-to-low / low-to-high",
-        "9.31 / 16.7 ps"
-      ],
-      [
-        "Layout checks",
-        "DRC clean · LVS pass"
-      ]
-    ],
-    "question": "How do transistor sizing and layout verification turn logic gates into checked custom cells?",
-    "situation": "A standard cell needs correct logic behavior, characterized transitions, and a layout that matches its schematic. This lab follows two gates through schematic testing and physical verification.",
-    "task": "Size and implement INVx03 and NAND2x04 cells, measure their 50% propagation delays, and check their layouts with DRC and LVS.",
-    "role": "Prepared cell sizing, schematics, symbols, timing plots, layouts, and physical-verification evidence in the submitted report.",
-    "approach": [
-      "Sized the INVx03 with 900 nm NMOS and 1370 nm PMOS widths, and the NAND2x04 with reported widths of 2863 nm and 2260 nm.",
-      "Measured high-to-low and low-to-high propagation delays separately. The inverter values are 11.9 ps and 14.1 ps; the NAND values are 9.31 ps and 16.7 ps.",
-      "Built both cell layouts and documented the DRC-clean and LVS-pass outputs alongside each implementation."
-    ],
-    "validation": "Both cell layouts have reported clean DRC and passing LVS results. The directional timing values show unequal rise/fall-path delays, especially for the NAND cell; the case study retains these differences.",
-    "tradeoff": "The listed delays come from the schematic-test section of the report and are not labelled post-layout timing. A complete library characterization across input slew, output load, and process corners is not demonstrated, and ±5% delay symmetry is not claimed.",
-    "tags": [
-      "CMOS standard cells",
-      "Transistor sizing",
-      "IC layout",
-      "DRC/LVS",
-      "Timing characterization"
-    ],
-    "source": "EEE 425/591 Digital System Circuits Lab 2 submitted report, physical PDF pp. 1–6; delay table p. 3 and verification evidence pp. 5–6.",
-    "kind": "Individual lab study",
-    "flow": [
-      "Device sizing",
-      "Simulation",
-      "Result comparison",
-      "Engineering interpretation"
-    ],
-    "images": [
-      {
-        "src": "assets/images/img-standard-cells-p4-0.webp",
-        "title": "INVx03 layout",
-        "caption": "Source report p. 4: inverter cell layout.",
-        "alt": "INVx03 layout — Source report p. 4: inverter cell layout.",
-        "width": 705,
-        "height": 776
-      },
-      {
-        "src": "assets/images/img-standard-cells-p4-1.webp",
-        "title": "NAND2x04 layout",
-        "caption": "Source report p. 4: two-input NAND cell layout.",
-        "alt": "NAND2x04 layout — Source report p. 4: two-input NAND cell layout.",
-        "width": 1487,
-        "height": 816
-      }
-    ],
-    "pdfPages": 5,
-    "detailedPdf": "downloads/projects/digital/Project-24-standard-cell-design.pdf"
-  },
-  {
-    "id": "finfet-characterization",
-    "title": "ASAP7 FinFET characterization",
-    "category": "digital",
-    "label": "Device & custom digital design",
-    "course": "EEE 525 · VLSI Design · Lab 1",
-    "term": "Spring 2026",
-    "summary": "Compared four ASAP7 threshold-voltage device options across −40, 25, and 120 °C, documenting transfer curves, subthreshold swing, and threshold-voltage extraction.",
-    "outcome": "Compared four ASAP7 threshold-voltage device options across −40, 25, and 120 °C, documenting transfer curves, subthreshold swing, and threshold-voltage extraction.",
-    "results": [
-      [
-        "Threshold-voltage options",
-        "SLVT · LVT · RVT · SRAM"
-      ],
-      [
-        "Temperature points",
-        "−40 / 25 / 120 °C"
-      ],
-      [
-        "NMOS LVT swing at 25 °C",
-        "64.435 mV/dec"
-      ]
-    ],
-    "question": "How do temperature and device threshold options affect FinFET transfer characteristics?",
-    "situation": "Selecting a transistor option requires understanding leakage, gate control, and drive behavior. The ASAP7 lab compares NMOS and PMOS devices across threshold options and temperature points.",
-    "task": "Run and interpret device-current sweeps, extract subthreshold swing and threshold voltage, and relate the reported curves to device-selection tradeoffs.",
-    "role": "Prepared the ASAP7 device characterization report with NMOS/PMOS curves, measurement-command screenshots, and temperature-dependent result tables.",
-    "approach": [
-      "Compared SLVT, LVT, RVT, and SRAM model options, including LVT transfer curves at −40, 25, and 120 °C and multi-option comparisons at 25 °C.",
-      "Tabulated subthreshold swing using the documented measurement expressions. NMOS LVT values are 49.166, 64.435, and 90.953 mV/dec at the three temperature points.",
-      "Documented threshold-voltage extraction and RVT output-current sweeps. Kept extraction results separate from a claim of measured cell speed or physical silicon behavior."
-    ],
-    "validation": "The NMOS LVT subthreshold-swing table reports an increase from 49.166 mV/dec at −40 °C to 90.953 mV/dec at 120 °C, with 64.435 mV/dec at 25 °C. The report covers both polarities and four device options.",
-    "tradeoff": "These are simulated device-model results. The report contains inconsistent fin arithmetic, PMOS ranking, and effective-current descriptions; those interpretations are excluded. PMOS signed slopes require a consistent magnitude convention before cross-polarity comparison.",
-    "tags": [
-      "FinFET characterization",
-      "ASAP7 PDK",
-      "SPICE simulation",
-      "Subthreshold swing",
-      "Temperature sweeps"
-    ],
-    "source": "EEE 525 VLSI Design Lab 1 submitted report, physical PDF pp. 1–9; subthreshold-swing results and measurement commands p. 5.",
-    "kind": "Individual lab study",
-    "flow": [
-      "Device sizing",
-      "Simulation",
-      "Result comparison",
-      "Engineering interpretation"
-    ],
-    "images": [
-      {
-        "src": "assets/images/img-finfet-p1-0.webp",
-        "title": "NMOS LVT temperature sweep",
-        "caption": "Source report p. 1: log current versus gate voltage at three temperatures.",
-        "alt": "NMOS LVT temperature sweep — Source report p. 1: log current versus gate voltage at three temperatures.",
-        "width": 1232,
-        "height": 926
-      },
-      {
-        "src": "assets/images/img-finfet-p2-1.webp",
-        "title": "NMOS threshold-option comparison",
-        "caption": "Source report p. 2: SLVT, LVT, RVT, and SRAM transfer curves at 25 °C.",
-        "alt": "NMOS threshold-option comparison — Source report p. 2: SLVT, LVT, RVT, and SRAM transfer curves at 25 °C.",
-        "width": 1347,
-        "height": 1003
-      }
-    ],
-    "pdfPages": 5,
-    "detailedPdf": "downloads/projects/digital/Project-25-finfet-characterization.pdf"
-  },
-  {
     "id": "async-fifo",
     "title": "Asynchronous FIFO & alternating streams",
     "category": "verification",
@@ -1338,6 +1200,144 @@ const projects = [
     "outcome": "Verified a 16-entry asynchronous FIFO and two 40-entry alternating-stream queues, correcting parity advancement so the reader waits for the required queue.",
     "pdfPages": 4,
     "detailedPdf": "downloads/projects/verification/Project-09-async-fifo.pdf"
+  },
+  {
+    "id": "fp8-uvm",
+    "title": "UVM verification of an 8 × 8 FP8 accelerator",
+    "category": "verification",
+    "label": "Accelerator verification",
+    "summary": "Three memory agents supplied operands and captured results. A deliberately corrupted write address tested the checker itself.",
+    "tags": [
+      "UVM",
+      "SystemVerilog",
+      "AMBA APB",
+      "SystemVerilog Assertions",
+      "Functional verification"
+    ],
+    "course": "Advanced Digital Design & Verification (ADDV) · Lab 6",
+    "term": "Fall 2026",
+    "kind": "Two-person team",
+    "role": "I worked with my teammate on the APB and memory agents, validated the output matrix and reviewed clean and fault-injection runs in VCS and Verdi.",
+    "flow": [
+      "Launch",
+      "Model memory",
+      "Check the array"
+    ],
+    "question": "Would the checker catch a correct value written to the wrong address?",
+    "approach": [
+      "We programmed three base addresses and strides through an APB master, issued START and polled STATUS. In the recorded run, DONE appeared on poll 13.",
+      "Two read agents supplied A and B while a write agent captured C. Each handled two data lanes, including requests on consecutive clock edges.",
+      "We calculated C independently with an integer matrix product. We bound the same processing-element checker to all 64 elements and checked address order at the top level."
+    ],
+    "validation": "In the fault run, we forced the first C address to 1023 at 1060 ns. The address assertion fired at 1070 ns. The clean run matched 64 entries with zero UVM errors or fatals.",
+    "tradeoff": "The randomized operands were −1, 0 and +1. Their products and partial sums are exact in the tested FP8 format. Rounding and exceptional values require separate tests.",
+    "source": "ADDV Lab 6 team report, pp. 2–7 and 9. Simulation evidence from the VCS run.",
+    "results": [
+      [
+        "Outputs matched",
+        "64 / 64"
+      ],
+      [
+        "Column writes",
+        "8"
+      ],
+      [
+        "Assertion properties",
+        "8"
+      ]
+    ],
+    "images": [
+      {
+        "src": "assets/images/fp8-uvm-1.webp",
+        "title": "APB control and memory traffic",
+        "alt": "APB commands drive the FP8 array. A and B feed the array, and C receives the results.",
+        "caption": "The control path launches one job. The memory agents respond as the array requests data.",
+        "width": 1500,
+        "height": 720
+      },
+      {
+        "src": "assets/images/fp8-uvm-2.webp",
+        "title": "Clean run and injected fault",
+        "alt": "VCS log showing all 64 entries matched, followed by the expected address assertion in a separate run.",
+        "caption": "The clean run passed. Forcing the address to 1023 triggered the expected assertion in the negative test.",
+        "width": 1500,
+        "height": 720
+      }
+    ],
+    "situation": "Our 8 × 8 matrix multiplier writes a column at a time. A final matrix comparison can reveal an error, but it cannot pinpoint the clock edge where the controller first chose a bad address.",
+    "task": "Check the APB control sequence, the matrix values and the timing of each write. Then deliberately break a transaction to test the assertions.",
+    "outcome": "Our UVM test matched all 64 FP8 outputs across eight column writes. A separate run caught an injected address error on the first affected write edge.",
+    "pdfPages": 5,
+    "detailedPdf": "downloads/projects/verification/Project-31-fp8-uvm.pdf"
+  },
+  {
+    "id": "mips-uvm",
+    "title": "Coverage-driven MIPS verification",
+    "category": "verification",
+    "label": "Processor verification",
+    "summary": "A UVM monitor tracked fetches, branches and dependencies. An independent instruction-set simulator checked architectural writes.",
+    "tags": [
+      "UVM",
+      "SystemVerilog",
+      "Functional coverage",
+      "Synopsys Verdi",
+      "Processor verification"
+    ],
+    "course": "Advanced Digital Design & Verification (ADDV) · Lab 5",
+    "term": "Fall 2026",
+    "kind": "Two-person team",
+    "role": "I developed the UVM monitor and functional coverage model. I also helped run simulations, inspect Verdi waveforms, merge the coverage databases and compare the RTL and ISS traces with my teammate.",
+    "flow": [
+      "Observe fetches",
+      "Close coverage",
+      "Compare effects"
+    ],
+    "question": "How can a test distinguish a fetched instruction from a committed result?",
+    "approach": [
+      "The monitor published valid fetches and resolved branch outcomes through a UVM analysis port. A subscriber sampled instruction fields, both branch outcomes and dependency distances.",
+      "We exercised ADD-to-AND register dependencies and store-to-load memory dependencies with one to four intervening instructions. The merged runs covered all 41 defined bins.",
+      "The RTL and an independent Python MIPS simulator ran the same three directed programs. We compared ordered register and memory writes, allowing the two models to advance at different rates."
+    ],
+    "validation": "Functional coverage rose from 37 of 41 bins in the initial run to 41 of 41 after merging random and directed tests. The final Verdi report shows 93.33% line coverage and 97.75% condition coverage.",
+    "tradeoff": "The instruction and dependency bins were sampled at fetch. A later pipeline flush can squash a fetched instruction. The final Verdi database reported no FSM coverage score.",
+    "source": "ADDV Lab 5 team report, pp. 4–10. Verdi functional coverage and ordered RTL/ISS traces.",
+    "results": [
+      [
+        "Functional bins",
+        "41 / 41"
+      ],
+      [
+        "Trace tests passed",
+        "3 / 3"
+      ],
+      [
+        "Write events matched",
+        "41"
+      ]
+    ],
+    "images": [
+      {
+        "src": "assets/images/mips-uvm-1.webp",
+        "title": "Functional coverage by run",
+        "alt": "Initial coverage of 37 out of 41 bins and merged coverage of 41 out of 41.",
+        "caption": "Each bar represents one functional bin. The final merge combined random seeds with directed stimulus.",
+        "width": 1500,
+        "height": 720
+      },
+      {
+        "src": "assets/images/mips-uvm-2.webp",
+        "title": "Merged Verdi coverage",
+        "alt": "Verdi reports 41 covered bins and zero uncovered bins across three groups.",
+        "caption": "Verdi groups the bins into branch outcomes, dependencies and instruction fields. The aggregate group score is 100%.",
+        "width": 1500,
+        "height": 720
+      }
+    ],
+    "situation": "The pipeline can fetch an instruction and later squash it. A coverage monitor can show which instructions reached fetch, while a separate check is needed to establish what changed in architectural state.",
+    "task": "Measure the stimulus that reached the processor and compare ordered register and memory writes against an instruction-set simulator (ISS).",
+    "outcome": "My UVM monitor tracked instruction and branch coverage. The merged tests reached 41 of 41 functional bins, and all three directed programs matched the reference simulator.",
+    "pdfPages": 5,
+    "detailedPdf": "downloads/projects/verification/Project-33-mips-uvm.pdf"
   },
   {
     "id": "fifo-dpi-sva",
@@ -1839,75 +1839,106 @@ const projects = [
     "detailedPdf": "downloads/projects/pcb/Project-29-pcb-solar-supply.pdf"
   },
   {
-    "id": "pcb-led-torch",
-    "title": "Battery-powered LED torch PCB",
-    "summary": "Created a compact LED torch board with a battery holder, switch, resistor, and LED, and included Gerber and drill outputs for the design.",
-    "question": "How can a simple LED circuit become a compact, mechanically coherent PCB?",
-    "situation": "This introductory hardware project uses a direct battery-switch-resistor-LED circuit. Its board outline and component arrangement follow the battery holder and accessible switch.",
-    "task": "Capture the circuit, assign footprints, route the compact board, and prepare manufacturing-output files.",
-    "approach": [
-      "Captured the battery, switch, resistor, and LED path in KiCad. The source schematic uses a resistor-labelled R1 rather than a specified current-setting value.",
-      "Arranged the battery holder, LED, resistor, and switch within the shaped board. The file contains two copper layers, five footprints including a mounting feature, 14 track segments, and no vias.",
-      "Provided front/back copper, silkscreen, mask, edge-cut, and drill exports in the Gerber directory, alongside a board render and schematic preview."
+    "id": "speech-analysis",
+    "title": "Speech analysis with FFT & STFT",
+    "category": "signal",
+    "label": "Signal processing",
+    "summary": "MATLAB exploration of an audio waveform, frequency content, and a time-frequency spectrogram.",
+    "tags": [
+      "MATLAB",
+      "FFT",
+      "STFT",
+      "Windowing",
+      "Signal visualization"
     ],
+    "course": "Digital Signal Processing Lab mini-project",
+    "term": "Undergraduate",
+    "kind": "Two-person team",
+    "role": "Collaborative MATLAB speech-analysis project with B. K. V. Surya.",
+    "flow": [
+      "Audio sample",
+      "FFT magnitude",
+      "Windowed STFT",
+      "Spectrogram"
+    ],
+    "question": "How does the frequency content of a speech sample change over time?",
+    "approach": [
+      "Read the audio samples and sampling rate with audioread, inspected the waveform, and calculated an FFT magnitude.",
+      "Used a 64-sample Hamming window, 32-sample overlap, and a 64-point transform in the spectrogram calculation to inspect local frequency content."
+    ],
+    "validation": "The report contains waveform and spectrogram output; the ZIP includes the MATLAB script used for the analysis.",
+    "tradeoff": "The time-frequency view is the strongest demonstration in this study. Before extending the analysis, the saved FFT plot’s frequency-axis scaling needs correction so that frequency readings are calibrated.",
+    "source": "Ruthvik_Surya_DSP_MiniProject.pdf and DSP/DSP_Miniproject.m.",
     "results": [
       [
-        "Board file",
-        "2 copper layers"
+        "STFT window",
+        "64 samples"
       ],
       [
-        "Routing vias",
-        "0"
+        "Overlap",
+        "32 samples"
       ],
       [
-        "Available outputs",
-        "Gerber + drill"
+        "FFT length",
+        "64 points"
       ]
     ],
-    "validation": "The repository includes the editable circuit and board, a 3D preview, and manufacturing-output files. The schematic supports a direct resistive LED circuit, not the generic transistor/boost alternatives described in the README.",
-    "tradeoff": "R1 has no numeric value in the checked-in schematic. LED current, brightness, battery runtime, fabrication, and bench operation are therefore not claimed. Gerber availability does not by itself establish manufacturing readiness.",
+    "images": [],
+    "situation": "A single spectrum cannot show when different frequency components occur in a speech sample. This study compares the audio waveform and FFT view with a time-frequency representation.",
+    "task": "Use MATLAB to read the sample, calculate the FFT, and inspect local frequency content using the supplied STFT configuration.",
+    "outcome": "Produced waveform and spectrogram views using a 64-sample Hamming window, 32-sample overlap, and 64-point transform, making the analysis configuration explicit.",
+    "repository": "https://github.com/Ruthvik-reddy-A/Speech-Signal-Processing-DSP",
+    "pdfPages": 4,
+    "detailedPdf": "downloads/projects/signal/Project-17-speech-analysis.pdf"
+  },
+  {
+    "id": "gas-detection",
+    "title": "8051 gas-leak detection & alerting",
+    "category": "embedded",
+    "label": "Microcontroller design",
+    "summary": "Sensor-driven alert logic with an 8051, display, buzzer, and exhaust-fan control.",
     "tags": [
-      "KiCad",
-      "Schematic capture",
-      "PCB layout",
-      "LED circuits",
-      "Gerber outputs"
+      "8051",
+      "Assembly",
+      "Keil µVision",
+      "Proteus",
+      "Sensor interfacing"
     ],
-    "category": "pcb",
-    "label": "PCB & board design",
-    "term": "Personal project",
-    "course": "Independent hardware design · KiCad",
-    "kind": "PCB design study",
-    "role": "Schematic capture, PCB implementation, and design documentation in the linked personal GitHub project.",
-    "outcome": "Created a compact LED torch board with a battery holder, switch, resistor, and LED, and included Gerber and drill outputs for the design.",
+    "course": "Microcontrollers mini-project",
+    "term": "Undergraduate",
+    "kind": "Team project",
+    "role": "Completed as a team microcontroller project, with controller code, circuit simulation, and a shared technical report.",
     "flow": [
-      "Circuit capture",
-      "Footprint placement",
-      "PCB routing",
-      "Design documentation"
+      "Gas sensor",
+      "8051 controller",
+      "LCD + buzzer",
+      "Fan control"
     ],
-    "repository": "https://github.com/Ruthvik-reddy-A/PCB-design-projects/tree/main/LED%20Torch",
-    "source": "PCB-design-projects GitHub repository: LED Torch; README, KiCad schematic/board, and repository previews. Reviewed 11 November 2026.",
+    "question": "How can a microcontroller translate a gas-detection input into visible and audible alerts?",
+    "approach": [
+      "Developed the controller flow around the sensor input, LED/buzzer outputs, and fan activation. The report identifies the AT89S52 variant and includes 8051 assembly.",
+      "Used Keil tooling for the controller program; the supplied project folder also contains the Proteus circuit project and simulation material."
+    ],
+    "validation": "The report and source files document normal and alarm-state behavior, display messages, and output control.",
+    "tradeoff": "The project explores the sensor-to-alert control path in an academic prototype. Sensor calibration and environmental sensitivity would need further characterization for a practical device.",
+    "source": "LPG GAS LEAKAGE DETECTION USING 8051 MICROCONTROLLERS.docx and associated Keil/Proteus project files.",
+    "results": [],
     "images": [
       {
-        "src": "assets/images/img-pcb-led-torch-0.webp",
-        "title": "LED torch board render",
-        "caption": "Repository 3D render showing the battery holder, LED, switch, and resistor.",
-        "alt": "LED torch board render — Repository 3D render showing the battery holder, LED, switch, and resistor.",
-        "width": 886,
-        "height": 373
-      },
-      {
-        "src": "assets/images/img-pcb-led-torch-1.webp",
-        "title": "LED torch schematic",
-        "caption": "Repository schematic of the direct battery-powered LED circuit.",
-        "alt": "LED torch schematic — Repository schematic of the direct battery-powered LED circuit.",
-        "width": 984,
-        "height": 707
+        "src": "assets/images/img-gas-image1.webp",
+        "title": "8051 gas-alarm simulation",
+        "alt": "8051 gas-alarm simulation — Proteus schematic from the AT89S52 gas-detection report.",
+        "caption": "Proteus schematic from the AT89S52 gas-detection report.",
+        "width": 1280,
+        "height": 720
       }
     ],
+    "situation": "A gas-detection input must be translated into a clear alarm state and output controls. The academic project explores that path with an AT89S52, controller code, and circuit simulation.",
+    "task": "Contribute to the team’s microcontroller implementation and documented normal/alarm-state behavior using the supplied 8051 and Proteus materials.",
+    "outcome": "Documented normal and alarm-state behavior for an 8051-based controller, connecting sensor input to display, LED/buzzer alerts, and fan activation.",
+    "repository": "https://github.com/Ruthvik-reddy-A/LPG-Gas-leakage-detector-using-8051-Microcontroller",
     "pdfPages": 4,
-    "detailedPdf": "downloads/projects/pcb/Project-30-pcb-led-torch.pdf"
+    "detailedPdf": "downloads/projects/embedded/Project-15-gas-detection.pdf"
   },
   {
     "id": "traffic-priority",
@@ -1967,55 +1998,6 @@ const projects = [
     "detailedPdf": "downloads/projects/embedded/Project-14-traffic-priority.pdf"
   },
   {
-    "id": "gas-detection",
-    "title": "8051 gas-leak detection & alerting",
-    "category": "embedded",
-    "label": "Microcontroller design",
-    "summary": "Sensor-driven alert logic with an 8051, display, buzzer, and exhaust-fan control.",
-    "tags": [
-      "8051",
-      "Assembly",
-      "Keil µVision",
-      "Proteus",
-      "Sensor interfacing"
-    ],
-    "course": "Microcontrollers mini-project",
-    "term": "Undergraduate",
-    "kind": "Team project",
-    "role": "Completed as a team microcontroller project, with controller code, circuit simulation, and a shared technical report.",
-    "flow": [
-      "Gas sensor",
-      "8051 controller",
-      "LCD + buzzer",
-      "Fan control"
-    ],
-    "question": "How can a microcontroller translate a gas-detection input into visible and audible alerts?",
-    "approach": [
-      "Developed the controller flow around the sensor input, LED/buzzer outputs, and fan activation. The report identifies the AT89S52 variant and includes 8051 assembly.",
-      "Used Keil tooling for the controller program; the supplied project folder also contains the Proteus circuit project and simulation material."
-    ],
-    "validation": "The report and source files document normal and alarm-state behavior, display messages, and output control.",
-    "tradeoff": "The project explores the sensor-to-alert control path in an academic prototype. Sensor calibration and environmental sensitivity would need further characterization for a practical device.",
-    "source": "LPG GAS LEAKAGE DETECTION USING 8051 MICROCONTROLLERS.docx and associated Keil/Proteus project files.",
-    "results": [],
-    "images": [
-      {
-        "src": "assets/images/img-gas-image1.webp",
-        "title": "8051 gas-alarm simulation",
-        "alt": "8051 gas-alarm simulation — Proteus schematic from the AT89S52 gas-detection report.",
-        "caption": "Proteus schematic from the AT89S52 gas-detection report.",
-        "width": 1280,
-        "height": 720
-      }
-    ],
-    "situation": "A gas-detection input must be translated into a clear alarm state and output controls. The academic project explores that path with an AT89S52, controller code, and circuit simulation.",
-    "task": "Contribute to the team’s microcontroller implementation and documented normal/alarm-state behavior using the supplied 8051 and Proteus materials.",
-    "outcome": "Documented normal and alarm-state behavior for an 8051-based controller, connecting sensor input to display, LED/buzzer alerts, and fan activation.",
-    "repository": "https://github.com/Ruthvik-reddy-A/LPG-Gas-leakage-detector-using-8051-Microcontroller",
-    "pdfPages": 4,
-    "detailedPdf": "downloads/projects/embedded/Project-15-gas-detection.pdf"
-  },
-  {
     "id": "smart-grid",
     "title": "IoT energy-billing demonstrator",
     "category": "embedded",
@@ -2063,59 +2045,6 @@ const projects = [
     "repository": "https://github.com/Ruthvik-reddy-A/IoT-Based-Smart-grid-along-with-auto-billing-",
     "pdfPages": 4,
     "detailedPdf": "downloads/projects/embedded/Project-16-smart-grid.pdf"
-  },
-  {
-    "id": "speech-analysis",
-    "title": "Speech analysis with FFT & STFT",
-    "category": "signal",
-    "label": "Signal processing",
-    "summary": "MATLAB exploration of an audio waveform, frequency content, and a time-frequency spectrogram.",
-    "tags": [
-      "MATLAB",
-      "FFT",
-      "STFT",
-      "Windowing",
-      "Signal visualization"
-    ],
-    "course": "Digital Signal Processing Lab mini-project",
-    "term": "Undergraduate",
-    "kind": "Two-person team",
-    "role": "Collaborative MATLAB speech-analysis project with B. K. V. Surya.",
-    "flow": [
-      "Audio sample",
-      "FFT magnitude",
-      "Windowed STFT",
-      "Spectrogram"
-    ],
-    "question": "How does the frequency content of a speech sample change over time?",
-    "approach": [
-      "Read the audio samples and sampling rate with audioread, inspected the waveform, and calculated an FFT magnitude.",
-      "Used a 64-sample Hamming window, 32-sample overlap, and a 64-point transform in the spectrogram calculation to inspect local frequency content."
-    ],
-    "validation": "The report contains waveform and spectrogram output; the ZIP includes the MATLAB script used for the analysis.",
-    "tradeoff": "The time-frequency view is the strongest demonstration in this study. Before extending the analysis, the saved FFT plot’s frequency-axis scaling needs correction so that frequency readings are calibrated.",
-    "source": "Ruthvik_Surya_DSP_MiniProject.pdf and DSP/DSP_Miniproject.m.",
-    "results": [
-      [
-        "STFT window",
-        "64 samples"
-      ],
-      [
-        "Overlap",
-        "32 samples"
-      ],
-      [
-        "FFT length",
-        "64 points"
-      ]
-    ],
-    "images": [],
-    "situation": "A single spectrum cannot show when different frequency components occur in a speech sample. This study compares the audio waveform and FFT view with a time-frequency representation.",
-    "task": "Use MATLAB to read the sample, calculate the FFT, and inspect local frequency content using the supplied STFT configuration.",
-    "outcome": "Produced waveform and spectrogram views using a 64-sample Hamming window, 32-sample overlap, and 64-point transform, making the analysis configuration explicit.",
-    "repository": "https://github.com/Ruthvik-reddy-A/Speech-Signal-Processing-DSP",
-    "pdfPages": 4,
-    "detailedPdf": "downloads/projects/signal/Project-17-speech-analysis.pdf"
   },
   {
     "id": "load-flow",
@@ -2194,5 +2123,76 @@ const projects = [
     "outcome": "Presented original, encrypted, and recovered signal views in an educational MATLAB study, with the scope limited to the documented workflow rather than a security benchmark.",
     "pdfPages": 4,
     "detailedPdf": "downloads/projects/signal/Project-19-audio-encryption.pdf"
+  },
+  {
+    "id": "pcb-led-torch",
+    "title": "Battery-powered LED torch PCB",
+    "summary": "Created a compact LED torch board with a battery holder, switch, resistor, and LED, and included Gerber and drill outputs for the design.",
+    "question": "How can a simple LED circuit become a compact, mechanically coherent PCB?",
+    "situation": "This introductory hardware project uses a direct battery-switch-resistor-LED circuit. Its board outline and component arrangement follow the battery holder and accessible switch.",
+    "task": "Capture the circuit, assign footprints, route the compact board, and prepare manufacturing-output files.",
+    "approach": [
+      "Captured the battery, switch, resistor, and LED path in KiCad. The source schematic uses a resistor-labelled R1 rather than a specified current-setting value.",
+      "Arranged the battery holder, LED, resistor, and switch within the shaped board. The file contains two copper layers, five footprints including a mounting feature, 14 track segments, and no vias.",
+      "Provided front/back copper, silkscreen, mask, edge-cut, and drill exports in the Gerber directory, alongside a board render and schematic preview."
+    ],
+    "results": [
+      [
+        "Board file",
+        "2 copper layers"
+      ],
+      [
+        "Routing vias",
+        "0"
+      ],
+      [
+        "Available outputs",
+        "Gerber + drill"
+      ]
+    ],
+    "validation": "The repository includes the editable circuit and board, a 3D preview, and manufacturing-output files. The schematic supports a direct resistive LED circuit, not the generic transistor/boost alternatives described in the README.",
+    "tradeoff": "R1 has no numeric value in the checked-in schematic. LED current, brightness, battery runtime, fabrication, and bench operation are therefore not claimed. Gerber availability does not by itself establish manufacturing readiness.",
+    "tags": [
+      "KiCad",
+      "Schematic capture",
+      "PCB layout",
+      "LED circuits",
+      "Gerber outputs"
+    ],
+    "category": "pcb",
+    "label": "PCB & board design",
+    "term": "Personal project",
+    "course": "Independent hardware design · KiCad",
+    "kind": "PCB design study",
+    "role": "Schematic capture, PCB implementation, and design documentation in the linked personal GitHub project.",
+    "outcome": "Created a compact LED torch board with a battery holder, switch, resistor, and LED, and included Gerber and drill outputs for the design.",
+    "flow": [
+      "Circuit capture",
+      "Footprint placement",
+      "PCB routing",
+      "Design documentation"
+    ],
+    "repository": "https://github.com/Ruthvik-reddy-A/PCB-design-projects/tree/main/LED%20Torch",
+    "source": "PCB-design-projects GitHub repository: LED Torch; README, KiCad schematic/board, and repository previews. Reviewed 11 November 2026.",
+    "images": [
+      {
+        "src": "assets/images/img-pcb-led-torch-0.webp",
+        "title": "LED torch board render",
+        "caption": "Repository 3D render showing the battery holder, LED, switch, and resistor.",
+        "alt": "LED torch board render — Repository 3D render showing the battery holder, LED, switch, and resistor.",
+        "width": 886,
+        "height": 373
+      },
+      {
+        "src": "assets/images/img-pcb-led-torch-1.webp",
+        "title": "LED torch schematic",
+        "caption": "Repository schematic of the direct battery-powered LED circuit.",
+        "alt": "LED torch schematic — Repository schematic of the direct battery-powered LED circuit.",
+        "width": 984,
+        "height": 707
+      }
+    ],
+    "pdfPages": 4,
+    "detailedPdf": "downloads/projects/pcb/Project-30-pcb-led-torch.pdf"
   }
 ];
