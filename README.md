@@ -4,7 +4,7 @@
 
 I am pursuing an MS in Electrical Engineering at Arizona State University. My primary interests are analog and mixed-signal IC design, supported by project work in custom CMOS circuits, RTL, physical implementation, and verification.
 
-**[Explore all 30 project PDFs](docs/PROJECT-INDEX.md)** · **[Download the complete PDF collection](downloads/Ruthvik-Reddy-Project-Case-Studies.zip)** · **[Analog resume](downloads/resumes/Ruthvik-Reddy-Analog-Resume.pdf)** · **[LinkedIn](https://www.linkedin.com/in/ruthvik-reddy-anthireddi/)**
+**[Explore all 34 project PDFs](docs/PROJECT-INDEX.md)** · **[Download the complete PDF collection](downloads/Ruthvik-Reddy-Project-Case-Studies.zip)** · **[Analog resume](downloads/resumes/Ruthvik-Reddy-Analog-Resume.pdf)** · **[LinkedIn](https://www.linkedin.com/in/ruthvik-reddy-anthireddi/)**
 
 **[Open the portfolio website](https://ruthvik-reddy-a.github.io/)**
 
@@ -18,6 +18,13 @@ The website and this repository provide two ways to explore the work. Each detai
 | 2.3 V LDO regulator | OTA/PMOS feedback loop, DC load regulation, transient response | [Read case study](downloads/projects/analog/Project-02-ldo-regulator.pdf) |
 | Telescopic-cascode amplifier | Biasing, headroom, common-mode behavior, PSRR/CMRR | [Read case study](downloads/projects/analog/Project-03-telescopic-cascode.pdf) |
 | Constant-gm current references | Three CMOS reference topologies, supply and temperature sweeps | [Read case study](downloads/projects/analog/Project-04-constant-gm.pdf) |
+
+## SoC architecture and verification
+
+- [FP8 accelerator verification](downloads/projects/verification/Project-31-fp8-uvm.pdf) covers UVM memory agents, 64 checked outputs and an injected write-address fault.
+- [Pipelined processor](downloads/projects/soc/Project-32-soc-pipeline.pdf) follows a load dependency and a reserved instruction through the RTL.
+- [MIPS verification](downloads/projects/verification/Project-33-mips-uvm.pdf) pairs 41 covered functional bins with three independent trace comparisons.
+- [Instruction cache](downloads/projects/soc/Project-34-soc-icache.pdf) explains associative lookup, allocation and round-robin replacement.
 
 ## Digital implementation and verification
 

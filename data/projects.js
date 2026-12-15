@@ -557,6 +557,278 @@ const projects = [
     "detailedPdf": "downloads/projects/analog/Project-23-differential-ota.pdf"
   },
   {
+    "id": "fp8-uvm",
+    "title": "UVM verification of an 8 × 8 FP8 accelerator",
+    "category": "verification",
+    "label": "Accelerator verification",
+    "summary": "Three memory agents supplied operands and captured results. A deliberately corrupted write address tested the checker itself.",
+    "tags": [
+      "UVM",
+      "SystemVerilog",
+      "AMBA APB",
+      "SystemVerilog Assertions",
+      "Functional verification"
+    ],
+    "course": "Advanced Digital Design & Verification (ADDV) · Lab 6",
+    "term": "Fall 2026",
+    "kind": "Two-person team",
+    "role": "I worked with my teammate on the APB and memory agents, validated the output matrix and reviewed clean and fault-injection runs in VCS and Verdi.",
+    "flow": [
+      "Launch",
+      "Model memory",
+      "Check the array"
+    ],
+    "question": "Would the checker catch a correct value written to the wrong address?",
+    "approach": [
+      "We programmed three base addresses and strides through an APB master, issued START and polled STATUS. In the recorded run, DONE appeared on poll 13.",
+      "Two read agents supplied A and B while a write agent captured C. Each handled two data lanes, including requests on consecutive clock edges.",
+      "We calculated C independently with an integer matrix product. We bound the same processing-element checker to all 64 elements and checked address order at the top level."
+    ],
+    "validation": "In the fault run, we forced the first C address to 1023 at 1060 ns. The address assertion fired at 1070 ns. The clean run matched 64 entries with zero UVM errors or fatals.",
+    "tradeoff": "The randomized operands were −1, 0 and +1. Their products and partial sums are exact in the tested FP8 format. Rounding and exceptional values require separate tests.",
+    "source": "ADDV Lab 6 team report, pp. 2–7 and 9. Simulation evidence from the VCS run.",
+    "results": [
+      [
+        "Outputs matched",
+        "64 / 64"
+      ],
+      [
+        "Column writes",
+        "8"
+      ],
+      [
+        "Assertion properties",
+        "8"
+      ]
+    ],
+    "images": [
+      {
+        "src": "assets/images/fp8-uvm-1.webp",
+        "title": "APB control and memory traffic",
+        "alt": "APB commands drive the FP8 array. A and B feed the array, and C receives the results.",
+        "caption": "The control path launches one job. The memory agents respond as the array requests data.",
+        "width": 1500,
+        "height": 720
+      },
+      {
+        "src": "assets/images/fp8-uvm-2.webp",
+        "title": "Clean run and injected fault",
+        "alt": "VCS log showing all 64 entries matched, followed by the expected address assertion in a separate run.",
+        "caption": "The clean run passed. Forcing the address to 1023 triggered the expected assertion in the negative test.",
+        "width": 1500,
+        "height": 720
+      }
+    ],
+    "situation": "Our 8 × 8 matrix multiplier writes a column at a time. A final matrix comparison can reveal an error, but it cannot pinpoint the clock edge where the controller first chose a bad address.",
+    "task": "Check the APB control sequence, the matrix values and the timing of each write. Then deliberately break a transaction to test the assertions.",
+    "outcome": "Our UVM test matched all 64 FP8 outputs across eight column writes. A separate run caught an injected address error on the first affected write edge.",
+    "detailedPdf": "downloads/projects/verification/Project-31-fp8-uvm.pdf"
+  },
+  {
+    "id": "soc-pipeline",
+    "title": "Pipelined CPU with ISA extensions and exceptions",
+    "category": "soc",
+    "label": "SoC processor design",
+    "summary": "A 32-bit pipeline with forwarding, custom bit operations and a reserved-instruction exception path.",
+    "tags": [
+      "SystemVerilog",
+      "RTL design",
+      "Computer architecture",
+      "Instruction set architecture",
+      "Pipeline hazards"
+    ],
+    "course": "Digital Design for SoCs · Processor RTL · HW 4–7 and 11",
+    "term": "Fall 2026",
+    "kind": "SystemVerilog RTL",
+    "role": "I worked on the SystemVerilog datapath, decode logic and control paths for dependencies, bit operations and reserved instructions.",
+    "flow": [
+      "Forward operands",
+      "Wait for loads",
+      "Extend decode"
+    ],
+    "question": "When can a dependent instruction safely use a result?",
+    "approach": [
+      "The decode logic can use a current ALU result for a branch or register jump. Execute selects the newest matching write, giving stage 4 priority over stage 5.",
+      "A branch or register jump that needs a stage-3 load or store-conditional result holds the PC and decode stage. A bubble enters execute while older instructions advance.",
+      "The ALU supports bit reversal, XOR, immediate XOR, rotate right and byte swap. MFC0 and MTC0 access the Cause and EPC control registers."
+    ],
+    "validation": "The RTL gives exception redirection priority over a normal PC update. An unsupported instruction records its cause and exception program counter (EPC), then redirects fetch to 0x00000180 in the default configuration.",
+    "tradeoff": "These are properties of the course RTL. The pipeline examples illustrate control decisions. No clock-frequency, throughput or timing-closure result is claimed.",
+    "source": "SoC processor RTL, HW 4–7 and 11. CPU6, instruction decoder, ALU, register file and program counter.",
+    "results": [
+      [
+        "Datapath",
+        "32 bits"
+      ],
+      [
+        "Pipeline",
+        "5 stages"
+      ],
+      [
+        "General registers",
+        "32"
+      ]
+    ],
+    "images": [
+      {
+        "src": "assets/images/soc-pipeline-1.webp",
+        "title": "Forwarding across five stages",
+        "alt": "Five stages with ALU results fed back to decode and memory and writeback results returned to execute.",
+        "caption": "A branch compares values in decode. An arithmetic operation consumes them one stage later.",
+        "width": 1500,
+        "height": 720
+      },
+      {
+        "src": "assets/images/soc-pipeline-2.webp",
+        "title": "Reserved-instruction path",
+        "alt": "An unsupported instruction updates Cause and EPC and redirects fetch to the exception vector.",
+        "caption": "The default vector is 0x00000180. Cause and EPC are accessible through control registers 13 and 14.",
+        "width": 1500,
+        "height": 720
+      }
+    ],
+    "situation": "A branch needs its operands in decode. An arithmetic instruction can wait until execute. That one-stage difference changes whether a load dependency needs a stall.",
+    "task": "Extend the processor with forwarding and selective stalls, then carry new instructions and exception state through the datapath.",
+    "outcome": "The five-stage CPU forwards operands to two different stages and redirects the program counter on a reserved instruction. Its ALU also supports bit reversal, rotation and byte swapping.",
+    "detailedPdf": "downloads/projects/soc/Project-32-soc-pipeline.pdf"
+  },
+  {
+    "id": "mips-uvm",
+    "title": "Coverage-driven MIPS verification",
+    "category": "verification",
+    "label": "Processor verification",
+    "summary": "A UVM monitor tracked fetches, branches and dependencies. An independent instruction-set simulator checked architectural writes.",
+    "tags": [
+      "UVM",
+      "SystemVerilog",
+      "Functional coverage",
+      "Synopsys Verdi",
+      "Processor verification"
+    ],
+    "course": "Advanced Digital Design & Verification (ADDV) · Lab 5",
+    "term": "Fall 2026",
+    "kind": "Two-person team",
+    "role": "I developed the UVM monitor and functional coverage model. I also helped run simulations, inspect Verdi waveforms, merge the coverage databases and compare the RTL and ISS traces with my teammate.",
+    "flow": [
+      "Observe fetches",
+      "Close coverage",
+      "Compare effects"
+    ],
+    "question": "How can a test distinguish a fetched instruction from a committed result?",
+    "approach": [
+      "The monitor published valid fetches and resolved branch outcomes through a UVM analysis port. A subscriber sampled instruction fields, both branch outcomes and dependency distances.",
+      "We exercised ADD-to-AND register dependencies and store-to-load memory dependencies with one to four intervening instructions. The merged runs covered all 41 defined bins.",
+      "The RTL and an independent Python MIPS simulator ran the same three directed programs. We compared ordered register and memory writes, allowing the two models to advance at different rates."
+    ],
+    "validation": "Functional coverage rose from 37 of 41 bins in the initial run to 41 of 41 after merging random and directed tests. The final Verdi report shows 93.33% line coverage and 97.75% condition coverage.",
+    "tradeoff": "The instruction and dependency bins were sampled at fetch. A later pipeline flush can squash a fetched instruction. The final Verdi database reported no FSM coverage score.",
+    "source": "ADDV Lab 5 team report, pp. 4–10. Verdi functional coverage and ordered RTL/ISS traces.",
+    "results": [
+      [
+        "Functional bins",
+        "41 / 41"
+      ],
+      [
+        "Trace tests passed",
+        "3 / 3"
+      ],
+      [
+        "Write events matched",
+        "41"
+      ]
+    ],
+    "images": [
+      {
+        "src": "assets/images/mips-uvm-1.webp",
+        "title": "Functional coverage by run",
+        "alt": "Initial coverage of 37 out of 41 bins and merged coverage of 41 out of 41.",
+        "caption": "Each bar represents one functional bin. The final merge combined random seeds with directed stimulus.",
+        "width": 1500,
+        "height": 720
+      },
+      {
+        "src": "assets/images/mips-uvm-2.webp",
+        "title": "Merged Verdi coverage",
+        "alt": "Verdi reports 41 covered bins and zero uncovered bins across three groups.",
+        "caption": "Verdi groups the bins into branch outcomes, dependencies and instruction fields. The aggregate group score is 100%.",
+        "width": 1500,
+        "height": 720
+      }
+    ],
+    "situation": "The pipeline can fetch an instruction and later squash it. A coverage monitor can show which instructions reached fetch, while a separate check is needed to establish what changed in architectural state.",
+    "task": "Measure the stimulus that reached the processor and compare ordered register and memory writes against an instruction-set simulator (ISS).",
+    "outcome": "My UVM monitor tracked instruction and branch coverage. The merged tests reached 41 of 41 functional bins, and all three directed programs matched the reference simulator.",
+    "detailedPdf": "downloads/projects/verification/Project-33-mips-uvm.pdf"
+  },
+  {
+    "id": "soc-icache",
+    "title": "Fully associative instruction cache and CAM controller",
+    "category": "soc",
+    "label": "SoC memory architecture",
+    "summary": "An eight-entry instruction cache uses full-address tag matching, valid bits and round-robin replacement to service CPU fetches.",
+    "tags": [
+      "Cache architecture",
+      "SystemVerilog",
+      "Finite state machines",
+      "Memory design",
+      "SoC integration"
+    ],
+    "course": "Digital Design for SoCs · Cache RTL · HW 9–11",
+    "term": "Fall 2026",
+    "kind": "SystemVerilog RTL",
+    "role": "I integrated the CAM lookup and replacement controller with instruction fetch and traced the control logic for hits, cold misses and full-cache misses.",
+    "flow": [
+      "Look up the PC",
+      "Allocate an entry",
+      "Replace a word"
+    ],
+    "question": "How does a full instruction cache make room for the next fetch?",
+    "approach": [
+      "The CAM compares the 32-bit PC against every valid tag. A matching entry supplies its 32-bit instruction. An invalid entry cannot generate a hit.",
+      "On a miss with free space, the controller moves from IDLE to LOAD. The CAM selects the first invalid slot and stores the current address and instruction word.",
+      "If every entry is valid, CLEAR invalidates the slot selected by a rotating counter. LOAD fills the opening. The counter advances only on CLEAR and wraps after slot seven."
+    ],
+    "validation": "The RTL takes a direct path from IDLE to LOAD on a miss with space. A full miss adds CLEAR before LOAD. A hit stays in IDLE, and a redirect suppresses a new miss request for the old PC.",
+    "tradeoff": "The state paths are derived from the SystemVerilog design. They describe controller sequencing without assuming a measured hit rate, latency improvement or synthesis result.",
+    "source": "SoC HW 9–11. CAM, cache controller and CPU instruction-fetch integration in the final RTL.",
+    "results": [
+      [
+        "Cache entries",
+        "8"
+      ],
+      [
+        "Tag width",
+        "32 bits"
+      ],
+      [
+        "Controller states",
+        "3"
+      ]
+    ],
+    "images": [
+      {
+        "src": "assets/images/soc-icache-1.webp",
+        "title": "Associative tag lookup",
+        "alt": "A PC tag is compared with eight valid entries. One illustrative match selects the instruction word.",
+        "caption": "All eight slots participate in lookup. The highlighted slot is an example, independent of the replacement counter.",
+        "width": 1500,
+        "height": 720
+      },
+      {
+        "src": "assets/images/soc-icache-2.webp",
+        "title": "Miss and replacement paths",
+        "alt": "A free miss goes to LOAD, while a full miss goes through CLEAR before LOAD and returns to IDLE.",
+        "caption": "CLEAR creates a free slot. LOAD uses the same first-invalid allocator for both miss paths.",
+        "width": 1500,
+        "height": 720
+      }
+    ],
+    "situation": "The program counter supplies a tag for the content-addressable memory (CAM). On a miss, the pipeline must keep that address stable until a new instruction is available.",
+    "task": "Coordinate parallel tag lookup, allocation and replacement with the processor’s fetch and decode controls.",
+    "outcome": "An eight-entry instruction cache connects full-address CAM lookup to a three-state controller. A miss holds fetch and decode while the controller allocates or replaces a word.",
+    "detailedPdf": "downloads/projects/soc/Project-34-soc-icache.pdf"
+  },
+  {
     "id": "fp8-apb",
     "title": "APB interface for an FP8 accelerator",
     "category": "digital",

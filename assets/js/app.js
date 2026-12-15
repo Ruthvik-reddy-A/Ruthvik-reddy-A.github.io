@@ -1,8 +1,8 @@
 const categories = {
-  all: 'All work', analog: 'Analog IC', digital: 'Digital design',
+  all: 'All work', analog: 'Analog IC', digital: 'Digital design', soc: 'SoC & Computer Architecture',
   verification: 'Verification', pcb: 'PCB design', embedded: 'Embedded', power: 'Power', signal: 'Signals & studies'
 };
-const symbols = { pcb: '▧', analog: '∿', digital: '▦', verification: '⌁', embedded: '⊞', power: '↯', signal: '≋' };
+const symbols = { pcb: '▧', analog: '∿', digital: '▦', soc: '▤', verification: '⌁', embedded: '⊞', power: '↯', signal: '≋' };
 let activeFilter = 'all';
 let libraryScroll = 0;
 let lastRoute = '';
@@ -61,7 +61,7 @@ imageViewer.addEventListener('close',()=>{document.body.classList.remove('viewer
 function renderProjects() {
   const query = search.value.trim().toLocaleLowerCase();
   let visible = projects.filter(project => {
-    const haystack = [project.title,project.label,project.summary,project.course,project.term,...project.tags].join(' ').toLocaleLowerCase();
+    const haystack = [project.title,project.label,categories[project.category],project.summary,project.course,project.term,...project.tags].join(' ').toLocaleLowerCase();
     return (activeFilter === 'all' || project.category === activeFilter) && (!query || haystack.includes(query));
   });
   if (sort.value === 'az') visible.sort((a,b) => a.title.localeCompare(b.title));
@@ -81,7 +81,8 @@ function renderCaseStudy(project) {
   const casePage = document.querySelector('#case-study');
   const index = projects.indexOf(project);
   const next = projects[(index + 1) % projects.length];
-  const related = projects.filter(p => p.id !== project.id && p.category === project.category).slice(0,2);
+  const companion = {'fp8-uvm':'fp8-apb','fp8-apb':'fp8-uvm','mips-uvm':'pipelined-mips','pipelined-mips':'mips-uvm'}[project.id];
+  const related = [projects.find(p => p.id === companion), ...projects.filter(p => p.id !== project.id && p.category === project.category)].filter(Boolean).slice(0,2);
   casePage.innerHTML = `<div class="case-tools"><a href="#projects" class="back-link">← Project library</a><button type="button" class="text-button" id="copy-project">Copy project link ↗</button></div>
     <div class="case-hero"><p class="eyebrow accent">${escapeHtml(project.label)} <span aria-hidden="true">/</span> ${escapeHtml(project.term)}</p>
     <h2 id="case-title" tabindex="-1">${escapeHtml(project.title)}</h2><p class="case-lead">${escapeHtml(project.outcome || project.summary)}</p>

@@ -1,6 +1,6 @@
 # Project PDF library
 
-30 project case studies, each with a three-page PDF. PCB entries distinguish design artifacts from measured hardware results.
+34 project case studies, each with a three-page PDF. PCB entries distinguish design artifacts from measured hardware results.
 
 [Open portfolio](https://ruthvik-reddy-a.github.io/#projects) · [Download all PDFs](../downloads/Ruthvik-Reddy-Project-Case-Studies.zip)
 
@@ -14,6 +14,10 @@
 | [Regular & cascode current mirrors](https://ruthvik-reddy-a.github.io/#project/current-mirrors) | Analog | [View / download](../downloads/projects/analog/Project-21-current-mirrors.pdf) | Evidence included in PDF |
 | [Active-load common-source amplifier](https://ruthvik-reddy-a.github.io/#project/active-load-amplifier) | Analog | [View / download](../downloads/projects/analog/Project-22-active-load-amplifier.pdf) | Evidence included in PDF |
 | [Differential transconductance amplifier](https://ruthvik-reddy-a.github.io/#project/differential-ota) | Analog | [View / download](../downloads/projects/analog/Project-23-differential-ota.pdf) | Evidence included in PDF |
+| [UVM verification of an 8 × 8 FP8 accelerator](https://ruthvik-reddy-a.github.io/#project/fp8-uvm) | Verification | [View / download](../downloads/projects/verification/Project-31-fp8-uvm.pdf) | Simulation results |
+| [Pipelined CPU with ISA extensions and exceptions](https://ruthvik-reddy-a.github.io/#project/soc-pipeline) | SoC & Computer Architecture | [View / download](../downloads/projects/soc/Project-32-soc-pipeline.pdf) | RTL walkthrough |
+| [Coverage-driven MIPS verification](https://ruthvik-reddy-a.github.io/#project/mips-uvm) | Verification | [View / download](../downloads/projects/verification/Project-33-mips-uvm.pdf) | Simulation results |
+| [Fully associative instruction cache and CAM controller](https://ruthvik-reddy-a.github.io/#project/soc-icache) | SoC & Computer Architecture | [View / download](../downloads/projects/soc/Project-34-soc-icache.pdf) | RTL walkthrough |
 | [APB interface for an FP8 accelerator](https://ruthvik-reddy-a.github.io/#project/fp8-apb) | Digital | [View / download](../downloads/projects/digital/Project-05-fp8-apb.pdf) | Evidence included in PDF |
 | [Five-stage pipelined MIPS processor](https://ruthvik-reddy-a.github.io/#project/pipelined-mips) | Digital | [View / download](../downloads/projects/digital/Project-06-pipelined-mips.pdf) | Evidence included in PDF |
 | [GCN accelerator](https://ruthvik-reddy-a.github.io/#project/gcn-accelerator) | Digital | [View / download](../downloads/projects/digital/Project-07-gcn-accelerator.pdf) | Evidence included in PDF |
