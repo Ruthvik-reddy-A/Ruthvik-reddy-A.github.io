@@ -28,7 +28,7 @@ function makeCard(project, index) {
   card.className = `project-card category-${project.category}`;
   card.innerHTML = `<a class="card-link" href="#project/${project.id}" aria-label="Read case study: ${escapeHtml(project.title)}">
     ${project.images?.length ? `<div class="card-visual"><img src="${project.images[0].src}" alt="${escapeHtml(project.images[0].alt)}" width="${project.images[0].width}" height="${project.images[0].height}" loading="lazy"><span class="visual-label">${escapeHtml(project.label)}</span><span class="visual-count">${project.images.length} figure${project.images.length > 1 ? 's' : ''} ↗</span></div>` : diagram(project,true)}
-    <div class="card-body"><div class="card-meta"><span>${escapeHtml(project.term)}</span><span>${project.detailedPdf ? '3-page PDF' : escapeHtml(project.kind)}</span></div>
+    <div class="card-body"><div class="card-meta"><span>${escapeHtml(project.term)}</span><span>${project.detailedPdf ? `${project.pdfPages}-page PDF` : escapeHtml(project.kind)}</span></div>
     <h3>${escapeHtml(project.title)}</h3><p>${escapeHtml(project.summary)}</p>
     ${project.results.length ? `<dl class="card-metrics">${project.results.slice(0,2).map(([label,value])=>`<div><dt>${escapeHtml(label)}</dt><dd>${escapeHtml(value)}</dd></div>`).join('')}</dl>` : ''}
     <div class="card-tags">${project.tags.slice(0,3).map(tag => `<span>${escapeHtml(tag)}</span>`).join('')}</div>
@@ -87,7 +87,7 @@ function renderCaseStudy(project) {
     <div class="case-hero"><p class="eyebrow accent">${escapeHtml(project.label)} <span aria-hidden="true">/</span> ${escapeHtml(project.term)}</p>
     <h2 id="case-title" tabindex="-1">${escapeHtml(project.title)}</h2><p class="case-lead">${escapeHtml(project.outcome || project.summary)}</p>
     <div class="case-meta"><span>${escapeHtml(project.course)}</span><span>${escapeHtml(project.kind)}</span></div></div>
-    ${project.detailedPdf ? `<section class="case-pdf" aria-label="Detailed project PDF"><div><p class="eyebrow accent">DETAILED CASE STUDY · 3 PAGES</p><h3>The design, in detail.</h3><p>Problem, contribution, implementation, and evidence in one document.</p></div><div class="case-pdf-actions"><a class="button primary" href="${escapeHtml(project.detailedPdf)}" target="_blank" rel="noopener noreferrer">View project PDF ↗</a><a class="text-link" href="${escapeHtml(project.detailedPdf)}" download>Download PDF ↓</a></div></section>` : ''}
+    ${project.detailedPdf ? `<section class="case-pdf" aria-label="Detailed project PDF"><div><p class="eyebrow accent">DETAILED CASE STUDY · ${project.pdfPages} PAGES</p><h3>The design, in detail.</h3><p>Explore the design decisions, technical analysis and next steps.</p></div><div class="case-pdf-actions"><a class="button primary" href="${escapeHtml(project.detailedPdf)}?v=154" target="_blank" rel="noopener noreferrer">View project PDF ↗</a><a class="text-link" href="${escapeHtml(project.detailedPdf)}?v=154" download>Download PDF ↓</a></div></section>` : ''}
     ${project.repository ? `<div class="repository-action"><a class="text-link" href="${escapeHtml(project.repository)}" target="_blank" rel="noopener noreferrer">Explore project repository ↗</a><span>Files and documentation on GitHub</span></div>` : ''}
     ${gallery(project)}
     ${project.results.length ? `<dl class="result-grid">${project.results.map(([label,value]) => `<div><dt>${escapeHtml(label)}</dt><dd>${escapeHtml(value)}</dd></div>`).join('')}</dl>` : ''}

@@ -21,8 +21,8 @@ const projects = [
         "≈70 dB"
       ],
       [
-        "Phase margin",
-        "57.5°"
+        "Phase margin target",
+        "60°"
       ],
       [
         "Unity-gain frequency",
@@ -43,8 +43,8 @@ const projects = [
       "Combined a folded-cascode amplifier with a Class-AB output stage and sized the transistors around their bias conditions.",
       "Used operating-point and AC simulations to examine gain, phase margin, and unity-gain frequency. The study treats the load condition as part of each result rather than reporting a single unconditional bandwidth."
     ],
-    "validation": "The report and approved brief show approximately 70 dB open-loop gain and 57.5° phase margin. A separate 1 pF load simulation gives 169 MHz unity-gain frequency.",
-    "tradeoff": "The 57.5° phase margin is below the 60° design target. It identifies stability as a remaining design consideration. The 169 MHz unity-gain result is from a separate simulation with a 1 pF load.",
+    "validation": "The amplifier achieved approximately 70 dB open-loop gain in simulation. A separate 1 pF load simulation gives 169 MHz unity-gain frequency.",
+    "tradeoff": "The report lists 57.5° phase margin. The plotted phase at the 137.1 MHz crossover implies about 43.3° under the usual negative-feedback convention. Both fall below the 60° target. The discrepancy needs a repeat loop-gain measurement.",
     "source": "EEE 523 Project 3 report, pp. 4, 9, 15, 21–22; approved amplifier brief.",
     "images": [
       {
@@ -66,7 +66,8 @@ const projects = [
     ],
     "situation": "A high-gain CMOS amplifier must also bias correctly and remain stable when its output stage drives a load. This project combines a folded-cascode gain stage with a Class-AB buffer.",
     "task": "Size and bias the transistor-level design, then evaluate gain, stability, and load-dependent bandwidth.",
-    "outcome": "Designed and simulated a folded-cascode/Class-AB amplifier with approximately 70 dB gain and 57.5° phase margin; a separate 1 pF simulation reached 169 MHz unity-gain frequency.",
+    "outcome": "Designed and simulated a folded-cascode/Class-AB amplifier with approximately 70 dB gain. A separate 1 pF simulation reached 169 MHz unity-gain frequency.",
+    "pdfPages": 5,
     "detailedPdf": "downloads/projects/analog/Project-01-folded-cascode.pdf"
   },
   {
@@ -137,6 +138,7 @@ const projects = [
     "task": "Build the OTA-controlled feedback loop and distinguish steady-state regulation from the response to a sudden load change.",
     "outcome": "Held the simulated DC output within an 8 mV span across four load conditions by designing an OTA-driven PMOS regulator and evaluating its feedback response.",
     "repository": "https://github.com/Ruthvik-reddy-A/Low-Dropout-Regulator-LDO-",
+    "pdfPages": 5,
     "detailedPdf": "downloads/projects/analog/Project-02-ldo-regulator.pdf"
   },
   {
@@ -206,6 +208,7 @@ const projects = [
     "situation": "A telescopic stack depends on available voltage headroom and the common-mode operating point. The project examines the differential amplifier together with its current reference and bias circuitry.",
     "task": "Establish the transistor operating points and characterize gain, common-mode behavior, supply rejection, and transient response.",
     "outcome": "Characterized a telescopic-cascode amplifier at 3 V supply and 1.5 V common mode, reporting 90.21 dB CMRR, 34.07 dB PSRR+, and 46.75 dB PSRR− at the documented readings.",
+    "pdfPages": 5,
     "detailedPdf": "downloads/projects/analog/Project-03-telescopic-cascode.pdf"
   },
   {
@@ -278,6 +281,7 @@ const projects = [
     "situation": "Analog stages need a usable bias reference as supply and temperature change. This study compares three CMOS reference circuits rather than relying only on a nominal bias point.",
     "task": "Choose device sizing and resistors, include start-up circuitry, and compare branch currents and transconductance across the specified sweeps.",
     "outcome": "Designed three reference topologies; Design 1 produced approximately 10.1 µA at 2.5 V and a reported 4.8% endpoint gm variation over −20 to 85 °C.",
+    "pdfPages": 5,
     "detailedPdf": "downloads/projects/analog/Project-04-constant-gm.pdf"
   },
   {
@@ -347,6 +351,7 @@ const projects = [
         "height": 595
       }
     ],
+    "pdfPages": 5,
     "detailedPdf": "downloads/projects/analog/Project-20-mos-common-source.pdf"
   },
   {
@@ -416,6 +421,7 @@ const projects = [
         "height": 581
       }
     ],
+    "pdfPages": 5,
     "detailedPdf": "downloads/projects/analog/Project-21-current-mirrors.pdf"
   },
   {
@@ -485,6 +491,7 @@ const projects = [
         "height": 549
       }
     ],
+    "pdfPages": 5,
     "detailedPdf": "downloads/projects/analog/Project-22-active-load-amplifier.pdf"
   },
   {
@@ -554,6 +561,7 @@ const projects = [
         "height": 593
       }
     ],
+    "pdfPages": 5,
     "detailedPdf": "downloads/projects/analog/Project-23-differential-ota.pdf"
   },
   {
@@ -622,6 +630,7 @@ const projects = [
     "situation": "Our 8 × 8 matrix multiplier writes a column at a time. A final matrix comparison can reveal an error, but it cannot pinpoint the clock edge where the controller first chose a bad address.",
     "task": "Check the APB control sequence, the matrix values and the timing of each write. Then deliberately break a transaction to test the assertions.",
     "outcome": "Our UVM test matched all 64 FP8 outputs across eight column writes. A separate run caught an injected address error on the first affected write edge.",
+    "pdfPages": 5,
     "detailedPdf": "downloads/projects/verification/Project-31-fp8-uvm.pdf"
   },
   {
@@ -690,6 +699,7 @@ const projects = [
     "situation": "A branch needs its operands in decode. An arithmetic instruction can wait until execute. That one-stage difference changes whether a load dependency needs a stall.",
     "task": "Extend the processor with forwarding and selective stalls, then carry new instructions and exception state through the datapath.",
     "outcome": "The five-stage CPU forwards operands to two different stages and redirects the program counter on a reserved instruction. Its ALU also supports bit reversal, rotation and byte swapping.",
+    "pdfPages": 5,
     "detailedPdf": "downloads/projects/soc/Project-32-soc-pipeline.pdf"
   },
   {
@@ -758,6 +768,7 @@ const projects = [
     "situation": "The pipeline can fetch an instruction and later squash it. A coverage monitor can show which instructions reached fetch, while a separate check is needed to establish what changed in architectural state.",
     "task": "Measure the stimulus that reached the processor and compare ordered register and memory writes against an instruction-set simulator (ISS).",
     "outcome": "My UVM monitor tracked instruction and branch coverage. The merged tests reached 41 of 41 functional bins, and all three directed programs matched the reference simulator.",
+    "pdfPages": 5,
     "detailedPdf": "downloads/projects/verification/Project-33-mips-uvm.pdf"
   },
   {
@@ -826,6 +837,7 @@ const projects = [
     "situation": "The program counter supplies a tag for the content-addressable memory (CAM). On a miss, the pipeline must keep that address stable until a new instruction is available.",
     "task": "Coordinate parallel tag lookup, allocation and replacement with the processor’s fetch and decode controls.",
     "outcome": "An eight-entry instruction cache connects full-address CAM lookup to a three-state controller. A miss holds fetch and decode while the controller allocates or replaces a word.",
+    "pdfPages": 5,
     "detailedPdf": "downloads/projects/soc/Project-34-soc-icache.pdf"
   },
   {
@@ -895,6 +907,7 @@ const projects = [
     "situation": "The team’s FP8 matrix engine needed a processor-facing interface for configuration, launch, completion, and exception reporting. Ruthvik’s assigned contribution was the APB interface and register map.",
     "task": "Wrap the existing engine with a 16-bit APB slave and verify register access, control sequencing, and result/status readback.",
     "outcome": "Implemented the accelerator’s 16-bit APB interface and register map, with 320 output entries checked and 70 protocol checks in the reported Part 4 simulation.",
+    "pdfPages": 5,
     "detailedPdf": "downloads/projects/digital/Project-05-fp8-apb.pdf"
   },
   {
@@ -968,6 +981,7 @@ const projects = [
     "situation": "Overlapping instruction execution introduces dependencies and wrong-path instructions. The project extends a provided processor into a five-stage pipeline while retaining correct instruction behavior.",
     "task": "Develop forwarding, load-use stalls, and BEQ flushing, and verify these mechanisms with directed tests and the base instruction regression.",
     "outcome": "Reduced a six-instruction directed sequence from 16 to 10 cycles with forwarding—a 37.5% cycle-count reduction for that sequence—and retained the eight-instruction base regression.",
+    "pdfPages": 5,
     "detailedPdf": "downloads/projects/digital/Project-06-pipelined-mips.pdf"
   },
   {
@@ -1034,6 +1048,7 @@ const projects = [
     "situation": "Graph-node classification combines dense feature transformation, sparse neighbor aggregation, and class selection. The project maps those phases into RTL and follows the design through physical implementation.",
     "task": "Coordinate the datapath with an FSM, reproduce the reference classifications, and carry the design through synthesis and place-and-route.",
     "outcome": "Reproduced reference classifications at three implementation stages—RTL, post-synthesis, and post-route—using the same testbench through the ASIC flow.",
+    "pdfPages": 4,
     "detailedPdf": "downloads/projects/digital/Project-07-gcn-accelerator.pdf"
   },
   {
@@ -1111,6 +1126,7 @@ const projects = [
     "situation": "A fast schematic is only part of a custom digital circuit: routing and device parasitics affect the extracted result. This project compares both views of a 32 nm, four-bit adder.",
     "task": "Size the critical carry path, implement the layout, run DRC/LVS, and characterize delay and power after extraction.",
     "outcome": "Implemented a four-bit adder occupying 40.083 µm², with 277 ps extracted worst-case delay and 47.3 µW average power; compared it with the 152 ps schematic result.",
+    "pdfPages": 5,
     "detailedPdf": "downloads/projects/digital/Project-08-cmos-adder.pdf"
   },
   {
@@ -1180,6 +1196,7 @@ const projects = [
         "height": 816
       }
     ],
+    "pdfPages": 5,
     "detailedPdf": "downloads/projects/digital/Project-24-standard-cell-design.pdf"
   },
   {
@@ -1249,6 +1266,7 @@ const projects = [
         "height": 1003
       }
     ],
+    "pdfPages": 5,
     "detailedPdf": "downloads/projects/digital/Project-25-finfet-characterization.pdf"
   },
   {
@@ -1318,6 +1336,7 @@ const projects = [
     "situation": "Different read and write clocks stress FIFO boundary behavior. A second circuit combines even and odd streams, where a missing required entry must not advance the output sequence.",
     "task": "Verify flags and ordering, choose queue depth from the tested traffic pattern, and correct the alternating read-state behavior.",
     "outcome": "Verified a 16-entry asynchronous FIFO and two 40-entry alternating-stream queues, correcting parity advancement so the reader waits for the required queue.",
+    "pdfPages": 4,
     "detailedPdf": "downloads/projects/verification/Project-09-async-fifo.pdf"
   },
   {
@@ -1374,6 +1393,7 @@ const projects = [
     "situation": "A checker must recognize correct transactions and also demonstrate that it catches errors. This project pairs a C queue model with SystemVerilog assertions and an intentional fault experiment.",
     "task": "Compare accepted FIFO operations through DPI-C, check stream-control properties, and test the routing assertion with a deliberate bad control signal.",
     "outcome": "Checked 80 writes and 80 reads with zero errors in the normal DPI run; an intentional fault injected at 140 ns was detected at 145 ns, a 5 ns interval in that simulation.",
+    "pdfPages": 4,
     "detailedPdf": "downloads/projects/verification/Project-10-fifo-dpi-sva.pdf"
   },
   {
@@ -1418,6 +1438,7 @@ const projects = [
     "situation": "The VeriChip ALU and controller have arithmetic, invalid-command, and error-state corner cases. A verification plan establishes the expected behavior before stimulus and checkers are applied.",
     "task": "Translate the ALU and state-machine scenarios into self-checking directed and constrained-random tests, assertions, and coverage observations.",
     "outcome": "Built a self-checking SystemVerilog verification workflow for ALU operations and four controller states, supported by directed plans, assertions, cross-coverage, and VCS/Verdi debugging.",
+    "pdfPages": 4,
     "detailedPdf": "downloads/projects/verification/Project-11-verichip.pdf"
   },
   {
@@ -1465,6 +1486,7 @@ const projects = [
     "situation": "A digital clock must update time and recognize an alarm match while supporting reset and time-setting inputs. The team used a Verilog model and a simulation testbench to explore this sequential behavior.",
     "task": "Contribute the Verilog implementation and documentation, then inspect the time counters and alarm signal in ModelSim.",
     "outcome": "Implemented clock and alarm logic in Verilog and documented a ModelSim example in which the alarm asserts at the programmed 10:20 match.",
+    "pdfPages": 4,
     "detailedPdf": "downloads/projects/digital/Project-12-fpga-clock.pdf"
   },
   {
@@ -1529,6 +1551,7 @@ const projects = [
     "task": "Contribute component calculations, LTspice/Simulink evaluation, hardware work, and documentation as part of the team.",
     "outcome": "Connected rectifier and buck-converter analysis with LTspice/Simulink waveforms and hardware observations, including documented no-load and full-load regulation calculations.",
     "repository": "https://github.com/Ruthvik-reddy-A/Rectifier-based-buck-converter-prototype-for-charging-applications",
+    "pdfPages": 5,
     "detailedPdf": "downloads/projects/power/Project-13-buck-converter.pdf"
   },
   {
@@ -1599,6 +1622,7 @@ const projects = [
         "height": 674
       }
     ],
+    "pdfPages": 4,
     "detailedPdf": "downloads/projects/pcb/Project-26-pcb-datalogger.pdf"
   },
   {
@@ -1669,6 +1693,7 @@ const projects = [
         "height": 791
       }
     ],
+    "pdfPages": 4,
     "detailedPdf": "downloads/projects/pcb/Project-27-pcb-gps-gsm.pdf"
   },
   {
@@ -1739,6 +1764,7 @@ const projects = [
         "height": 783
       }
     ],
+    "pdfPages": 4,
     "detailedPdf": "downloads/projects/pcb/Project-28-pcb-breadboard-supply.pdf"
   },
   {
@@ -1809,6 +1835,7 @@ const projects = [
         "height": 794
       }
     ],
+    "pdfPages": 4,
     "detailedPdf": "downloads/projects/pcb/Project-29-pcb-solar-supply.pdf"
   },
   {
@@ -1879,6 +1906,7 @@ const projects = [
         "height": 707
       }
     ],
+    "pdfPages": 4,
     "detailedPdf": "downloads/projects/pcb/Project-30-pcb-led-torch.pdf"
   },
   {
@@ -1935,6 +1963,7 @@ const projects = [
     "task": "Implement the Arduino control and contribute the report and presentation, working with the team’s LabVIEW and hardware integration.",
     "outcome": "Demonstrated IR-triggered signal selection on an Arduino/LabVIEW prototype: the selected direction turns green while the other directions turn red.",
     "repository": "https://github.com/Ruthvik-reddy-A/Emergency-vehicle-traffic-clearing-system-using-LABVIEW-and-Arduino",
+    "pdfPages": 4,
     "detailedPdf": "downloads/projects/embedded/Project-14-traffic-priority.pdf"
   },
   {
@@ -1983,6 +2012,7 @@ const projects = [
     "task": "Contribute to the team’s microcontroller implementation and documented normal/alarm-state behavior using the supplied 8051 and Proteus materials.",
     "outcome": "Documented normal and alarm-state behavior for an 8051-based controller, connecting sensor input to display, LED/buzzer alerts, and fan activation.",
     "repository": "https://github.com/Ruthvik-reddy-A/LPG-Gas-leakage-detector-using-8051-Microcontroller",
+    "pdfPages": 4,
     "detailedPdf": "downloads/projects/embedded/Project-15-gas-detection.pdf"
   },
   {
@@ -2031,6 +2061,7 @@ const projects = [
     "task": "Work with the team to implement the calculation on an ESP8266 and display the result through Arduino IoT Cloud.",
     "outcome": "Demonstrated cloud-connected net-energy billing calculations from example consumption and generation inputs using an ESP8266 and a fixed tariff.",
     "repository": "https://github.com/Ruthvik-reddy-A/IoT-Based-Smart-grid-along-with-auto-billing-",
+    "pdfPages": 4,
     "detailedPdf": "downloads/projects/embedded/Project-16-smart-grid.pdf"
   },
   {
@@ -2083,6 +2114,7 @@ const projects = [
     "task": "Use MATLAB to read the sample, calculate the FFT, and inspect local frequency content using the supplied STFT configuration.",
     "outcome": "Produced waveform and spectrogram views using a 64-sample Hamming window, 32-sample overlap, and 64-point transform, making the analysis configuration explicit.",
     "repository": "https://github.com/Ruthvik-reddy-A/Speech-Signal-Processing-DSP",
+    "pdfPages": 4,
     "detailedPdf": "downloads/projects/signal/Project-17-speech-analysis.pdf"
   },
   {
@@ -2121,6 +2153,7 @@ const projects = [
     "situation": "Load-flow analysis estimates steady-state bus voltages and line power from specified network quantities. This case study develops the Gauss–Seidel process and its convergence considerations.",
     "task": "Co-author the bus-type explanation, voltage-update procedure, stopping condition, and discussion of the method’s limitations.",
     "outcome": "Documented an iterative load-flow procedure from flat-start initialization to convergence checks and line-power calculations, distinguishing slack, PV, and PQ bus specifications.",
+    "pdfPages": 4,
     "detailedPdf": "downloads/projects/power/Project-18-load-flow.pdf"
   },
   {
@@ -2159,6 +2192,7 @@ const projects = [
     "situation": "An audio signal provides a visual example of an encryption/decryption sequence. This team study discusses symmetric and asymmetric concepts with RSA as its reference algorithm.",
     "task": "Contribute as a team member to the conceptual study and documented MATLAB signal workflow.",
     "outcome": "Presented original, encrypted, and recovered signal views in an educational MATLAB study, with the scope limited to the documented workflow rather than a security benchmark.",
+    "pdfPages": 4,
     "detailedPdf": "downloads/projects/signal/Project-19-audio-encryption.pdf"
   }
 ];

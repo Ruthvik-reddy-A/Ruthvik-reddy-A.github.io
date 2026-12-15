@@ -8,7 +8,7 @@ I am pursuing an MS in Electrical Engineering at Arizona State University. My pr
 
 **[Open the portfolio website](https://ruthvik-reddy-a.github.io/)**
 
-The website and this repository provide two ways to explore the work. Each detailed project PDF is three pages and covers the problem, my contribution, implementation, evidence, and limitations. No separate website or account is needed to browse the public repository and its files.
+The website and this repository provide two ways to explore the work. Each detailed project PDF runs four or five pages and covers the problem, my contribution, implementation, evidence, and limitations. No separate website or account is needed to browse the public repository and its files.
 
 ## Start with my analog work
 
@@ -38,7 +38,7 @@ The [complete project library](docs/PROJECT-INDEX.md) also includes the digital 
 
 ## PCB and board design
 
-Five KiCad studies include board renders, source-repository links, and three-page PDFs: the ATmega328P data logger, ESP32 GPS/GSM tracker, breadboard supply, attributed solar-supply adaptation, and LED torch. Find them using the **PCB design** filter on the website or the [project index](docs/PROJECT-INDEX.md). Descriptions distinguish design artifacts from measured hardware results.
+Five KiCad studies include board renders, source-repository links, and four-page PDFs covering the ATmega328P data logger, ESP32 GPS/GSM tracker, breadboard supply, attributed solar-supply adaptation, and LED torch. Find them using the **PCB design** filter on the website or the [project index](docs/PROJECT-INDEX.md). Descriptions distinguish design artifacts from measured hardware results.
 
 ## Experience and academic background
 
@@ -66,7 +66,7 @@ assets/css/                 Styles and responsive layouts
 assets/js/                  Page rendering and interaction
 assets/images/              Project schematics, waveforms, and photographs
 data/                       Project and resume content
-downloads/projects/         Three-page PDFs, grouped by discipline
+downloads/projects/         Four- and five-page PDFs, grouped by discipline
 downloads/briefs/            Earlier illustrated briefs and previews
 downloads/resumes/           Published resume PDFs
 downloads/                  Complete project PDF collection ZIP

@@ -9,7 +9,7 @@ The [live website](https://ruthvik-reddy-a.github.io/) and [repository README](.
 - `assets/images/`: source figures and original diagrams for the project galleries.
 - `data/projects.js`: project narratives, results, figure metadata, and document paths.
 - `data/resumes.js`: resume-card content and file paths.
-- `downloads/projects/{analog,digital,soc,verification,pcb,embedded,power,signal}/`: detailed three-page PDFs.
+- `downloads/projects/{analog,digital,soc,verification,pcb,embedded,power,signal}/`: four- and five-page technical PDFs.
 - `downloads/briefs/`: earlier illustrated PDFs and their WebP previews.
 - `downloads/resumes/`: approved resume PDFs.
 - `downloads/`: ZIP of all detailed project PDFs.
@@ -19,9 +19,9 @@ The [live website](https://ruthvik-reddy-a.github.io/) and [repository README](.
 
 ## Editing
 
-Content paths in the data files resolve relative to `index.html`, not relative to the JavaScript file. Keep capitalization exact. To add a project, copy an existing object in `data/projects.js`, assign a stable unique ID, and provide verified narrative and results. Its `detailedPdf` points to the PDF in the appropriate discipline folder. Figures use `assets/images/...`; `file` is the brief path without its PDF/WebP extension.
+Content paths in the data files resolve relative to `index.html`, not relative to the JavaScript file. Keep capitalization exact. To add a project, copy an existing object in `data/projects.js`, assign a stable unique ID, and provide verified narrative and results. Set `pdfPages` to the page count. Its `detailedPdf` points to the PDF in the appropriate discipline folder. Figures use `assets/images/...`; `file` is the brief path without its PDF/WebP extension.
 
-When revising a detailed PDF, also refresh `downloads/Ruthvik-Reddy-Project-Case-Studies.zip`. The PDFs' source-image annotations point to the new image folder. Existing website hash routes remain unchanged. Old root-level file URLs have moved; use the links in the updated index.
+When revising a detailed PDF, also refresh `downloads/Ruthvik-Reddy-Project-Case-Studies.zip`. Update the library total and refresh asset versions in `index.html` and `assets/js/app.js`. Existing website hash routes remain unchanged. Old root-level file URLs have moved; use the links in the updated index.
 
 ## Verification
 

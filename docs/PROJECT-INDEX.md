@@ -1,6 +1,6 @@
 # Project PDF library
 
-34 project case studies, each with a three-page PDF. PCB entries distinguish design artifacts from measured hardware results.
+34 technical case studies in 154 pages. Each PDF is four or five pages long. PCB entries distinguish design artifacts from measured hardware results.
 
 [Open portfolio](https://ruthvik-reddy-a.github.io/#projects) · [Download all PDFs](../downloads/Ruthvik-Reddy-Project-Case-Studies.zip)
 
